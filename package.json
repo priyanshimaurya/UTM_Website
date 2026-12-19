@@ -1,0 +1,11 @@
+{
+  "name": "umt-website-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix umt-website run dev",
+    "build": "npm --prefix umt-website run build",
+    "start": "npm --prefix umt-website start",
+    "preview": "npm --prefix umt-website run preview"
+  }
+}
