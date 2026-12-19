@@ -5,6 +5,8 @@
   "type": "module",
   "description": "Usha Machine Tools (UMT) / FAGU Packaging — Interactive React.js Web Application",
   "scripts": {
+    "postinstall": "node server/setupEnv.js",
+    "predev": "node server/setupEnv.js",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
     "dev:client": "vite",
     "dev:server": "node server/index.js",
