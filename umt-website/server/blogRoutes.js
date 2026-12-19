@@ -221,14 +221,20 @@ export function createBlogRouter(rootDir) {
   });
 
   router.post('/admin/db/configure', requireAdmin, async (req, res) => {
+    const serviceUri = String(req.body?.serviceUri || '').trim();
     const host = String(req.body?.host || '127.0.0.1').trim();
     const port = String(req.body?.port || '3306').trim();
     const user = String(req.body?.user || 'root').trim();
     const password = String(req.body?.password ?? '');
     const database = String(req.body?.database || 'umt_packaging').trim();
+    const rawSsl = String(req.body?.ssl ?? 'auto').trim().toLowerCase();
+    const ssl = rawSsl === 'true' ? 'true' : rawSsl === 'false' ? 'false' : 'auto';
 
-    if (!host || !user || !database) {
-      return res.status(400).json({ ok: false, error: 'Host, User, and Database are required.' });
+    if (!serviceUri && (!host || !user || !database)) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Provide either an Aiven Service URI or Host, User, and Database.',
+      });
     }
 
     try {
@@ -242,18 +248,24 @@ export function createBlogRouter(rootDir) {
 
       const upsertEnvLine = (src, key, val) => {
         const quoted = /[\s#$]/.test(val) ? `'${val.replaceAll("'", "\\'")}'` : val;
-        const regex = new RegExp(`^${key}=.*$`, 'm');
+        const regex = new RegExp(`^#?\\s*${key}=.*$`, 'm');
         if (regex.test(src)) {
           return src.replace(regex, `${key}=${quoted}`);
         }
         return `${src.trimEnd()}\n${key}=${quoted}\n`;
       };
 
-      envContent = upsertEnvLine(envContent, 'MYSQL_HOST', host);
-      envContent = upsertEnvLine(envContent, 'MYSQL_PORT', port);
-      envContent = upsertEnvLine(envContent, 'MYSQL_USER', user);
-      envContent = upsertEnvLine(envContent, 'MYSQL_PASSWORD', password);
-      envContent = upsertEnvLine(envContent, 'MYSQL_DATABASE', database);
+      if (serviceUri) {
+        envContent = upsertEnvLine(envContent, 'MYSQL_URL', serviceUri);
+      } else {
+        envContent = upsertEnvLine(envContent, 'MYSQL_URL', '');
+        envContent = upsertEnvLine(envContent, 'MYSQL_HOST', host);
+        envContent = upsertEnvLine(envContent, 'MYSQL_PORT', port);
+        envContent = upsertEnvLine(envContent, 'MYSQL_USER', user);
+        envContent = upsertEnvLine(envContent, 'MYSQL_PASSWORD', password);
+        envContent = upsertEnvLine(envContent, 'MYSQL_DATABASE', database);
+        envContent = upsertEnvLine(envContent, 'MYSQL_SSL', ssl);
+      }
       fs.writeFileSync(ENV_PATH, envContent, 'utf8');
 
       await ensureBlogDatabase();

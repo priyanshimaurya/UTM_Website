@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
@@ -12,13 +13,58 @@ let pool = null;
 let lastDbError = null;
 let initialized = false;
 
-function getMysqlConfig() {
+function buildSslOption(host, sslEnv, caCertOrPath) {
+  const isLocal = host === '127.0.0.1' || host === 'localhost' || host === '::1';
+  const mode = String(sslEnv || 'auto').trim().toLowerCase();
+  const useSsl = mode === 'true' || mode === 'required' || (mode === 'auto' && !isLocal);
+  if (!useSsl) return undefined;
+
+  if (caCertOrPath) {
+    const trimmed = caCertOrPath.trim();
+    if (trimmed.includes('BEGIN CERTIFICATE')) {
+      return { ca: trimmed.replace(/\\n/g, '\n'), rejectUnauthorized: true };
+    }
+    if (fs.existsSync(trimmed)) {
+      return { ca: fs.readFileSync(trimmed, 'utf8'), rejectUnauthorized: true };
+    }
+  }
+
+  return { rejectUnauthorized: false };
+}
+
+export function getMysqlConfig() {
+  const rawUrl = String(process.env.MYSQL_URL || '').trim();
+  if (rawUrl && !/^replace-/i.test(rawUrl)) {
+    try {
+      const parsed = new URL(rawUrl);
+      const host = parsed.hostname;
+      const port = Number(parsed.port) || 3306;
+      const user = decodeURIComponent(parsed.username || 'avnadmin');
+      const password = decodeURIComponent(parsed.password || '');
+      const database = parsed.pathname.replace(/^\/+/, '') || 'defaultdb';
+      const sslMode = parsed.searchParams.get('ssl-mode') || process.env.MYSQL_SSL || 'auto';
+      const ssl = buildSslOption(
+        host,
+        sslMode.toUpperCase() === 'REQUIRED' ? 'true' : sslMode,
+        process.env.MYSQL_CA_CERT || process.env.MYSQL_CA_PATH || ''
+      );
+      return { host, port, user, password, database, ssl, viaUrl: true };
+    } catch {
+      // Fall through to individual MYSQL_* vars
+    }
+  }
+
   const host = (process.env.MYSQL_HOST || '127.0.0.1').trim();
   const port = Number(process.env.MYSQL_PORT) || 3306;
   const user = (process.env.MYSQL_USER || 'root').trim();
   const password = process.env.MYSQL_PASSWORD ?? '';
   const database = (process.env.MYSQL_DATABASE || 'umt_packaging').trim();
-  return { host, port, user, password, database };
+  const ssl = buildSslOption(
+    host,
+    process.env.MYSQL_SSL || 'auto',
+    process.env.MYSQL_CA_CERT || process.env.MYSQL_CA_PATH || ''
+  );
+  return { host, port, user, password, database, ssl, viaUrl: false };
 }
 
 function safeParseJson(val, fallback) {
@@ -61,23 +107,32 @@ export async function ensureBlogDatabase() {
   }
   const cfg = getMysqlConfig();
   if (cfg.password === 'your-mysql-password') {
-    lastDbError = 'Replace MYSQL_PASSWORD=your-mysql-password with your local MySQL password (or enter it in Admin Panel below).';
+    lastDbError =
+      'Set your Aiven.io Service URI / password or local MySQL password in .env (or enter it in Admin Panel below).';
     initialized = false;
     console.warn(`[MySQL] ${lastDbError}`);
     return null;
   }
-  try {
-    const bootstrapConn = await mysql.createConnection({
-      host: cfg.host,
-      port: cfg.port,
-      user: cfg.user,
-      password: cfg.password,
-    });
 
-    await bootstrapConn.query(
-      `CREATE DATABASE IF NOT EXISTS \`${cfg.database.replace(/`/g, '')}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
-    );
-    await bootstrapConn.end();
+  try {
+    // Try creating target database (on Aiven defaultdb or custom db if permitted)
+    try {
+      const bootstrapConn = await mysql.createConnection({
+        host: cfg.host,
+        port: cfg.port,
+        user: cfg.user,
+        password: cfg.password,
+        ...(cfg.ssl ? { ssl: cfg.ssl } : {}),
+        connectTimeout: 10000,
+      });
+      await bootstrapConn.query(
+        `CREATE DATABASE IF NOT EXISTS \`${cfg.database.replace(/`/g, '')}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`
+      );
+      await bootstrapConn.end();
+    } catch (createErr) {
+      // Cloud DB users restricted to pre-created DB (e.g. defaultdb) can connect directly below
+      console.warn(`[MySQL] Database create notice (${cfg.database}): ${createErr.message}`);
+    }
 
     if (!pool) {
       pool = mysql.createPool({
@@ -86,8 +141,10 @@ export async function ensureBlogDatabase() {
         user: cfg.user,
         password: cfg.password,
         database: cfg.database,
+        ...(cfg.ssl ? { ssl: cfg.ssl } : {}),
         waitForConnections: true,
         connectionLimit: 10,
+        connectTimeout: 10000,
       });
     }
 
@@ -140,7 +197,9 @@ export async function ensureBlogDatabase() {
           ]
         );
       }
-      console.log(`[MySQL] Seeded ${DEFAULT_BLOG_POSTS.length} default blogs into '${cfg.database}.blogs'.`);
+      console.log(
+        `[MySQL] Seeded ${DEFAULT_BLOG_POSTS.length} default blogs into '${cfg.database}.blogs' (${cfg.host}:${cfg.port}).`
+      );
     }
 
     lastDbError = null;
@@ -167,6 +226,7 @@ export function getDbStatus() {
     port: cfg.port,
     database: cfg.database,
     user: cfg.user,
+    ssl: Boolean(cfg.ssl),
     error: lastDbError,
   };
 }

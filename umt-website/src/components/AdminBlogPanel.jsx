@@ -120,11 +120,13 @@ export default function AdminBlogPanel({
 
   const [dbStatus, setDbStatus] = useState(null);
   const [mysqlForm, setMysqlForm] = useState({
+    serviceUri: '',
     host: '127.0.0.1',
     port: '3306',
     user: 'root',
     password: '',
     database: 'umt_packaging',
+    ssl: 'auto',
   });
   const [connectingDb, setConnectingDb] = useState(false);
   const [adminBlogs, setAdminBlogs] = useState([]);
@@ -619,15 +621,26 @@ export default function AdminBlogPanel({
           {dbStatus && !dbStatus.connected && (
             <div className="admin-card" style={{ marginBottom: '1rem', borderColor: '#FECACA', background: '#FFFDFD' }}>
               <div className="admin-card__head">
-                <h3 style={{ color: '#991B1B' }}>Connect Local MySQL Database</h3>
+                <h3 style={{ color: '#991B1B' }}>Connect Cloud (Aiven.io) or Local MySQL</h3>
               </div>
               <p style={{ margin: '0 0 0.85rem', fontSize: '0.85rem', color: 'var(--umt-ink-muted)' }}>
-                Enter your local MySQL 8 password below (for this folder&rsquo;s <code>.env</code>) to
-                create <code>{mysqlForm.database}.blogs</code> and load all articles automatically:
+                Paste your <strong>Aiven.io Service URI</strong> (starts with <code>mysql://avnadmin:...</code>)
+                or fill Host / Port / User / Password / Database below to connect and seed{' '}
+                <code>blogs</code> automatically:
               </p>
               <form onSubmit={handleConfigureMysql} className="form-grid form-grid--2">
+                <div className="field" style={{ gridColumn: '1 / -1' }}>
+                  <label htmlFor="mysql-uri">Aiven.io Service URI (Quick Connect)</label>
+                  <input
+                    id="mysql-uri"
+                    type="password"
+                    value={mysqlForm.serviceUri}
+                    onChange={(e) => setMysqlForm((p) => ({ ...p, serviceUri: e.target.value }))}
+                    placeholder="mysql://avnadmin:PASSWORD@mysql-xxx.l.aivencloud.com:PORT/defaultdb?ssl-mode=REQUIRED"
+                  />
+                </div>
                 <div className="field">
-                  <label htmlFor="mysql-host">Host</label>
+                  <label htmlFor="mysql-host">Host (or leave blank if URI used)</label>
                   <input
                     id="mysql-host"
                     type="text"
@@ -645,7 +658,7 @@ export default function AdminBlogPanel({
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor="mysql-user">MySQL User</label>
+                  <label htmlFor="mysql-user">User (e.g. avnadmin or root)</label>
                   <input
                     id="mysql-user"
                     type="text"
@@ -654,14 +667,36 @@ export default function AdminBlogPanel({
                   />
                 </div>
                 <div className="field">
-                  <label htmlFor="mysql-pass">MySQL Password *</label>
+                  <label htmlFor="mysql-pass">Password</label>
                   <input
                     id="mysql-pass"
                     type="password"
                     value={mysqlForm.password}
                     onChange={(e) => setMysqlForm((p) => ({ ...p, password: e.target.value }))}
-                    placeholder="Enter your MySQL password (e.g. pass123)"
+                    placeholder="Aiven password or local MySQL password"
                   />
+                </div>
+                <div className="field">
+                  <label htmlFor="mysql-db">Database Name</label>
+                  <input
+                    id="mysql-db"
+                    type="text"
+                    value={mysqlForm.database}
+                    onChange={(e) => setMysqlForm((p) => ({ ...p, database: e.target.value }))}
+                    placeholder="defaultdb or umt_packaging"
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="mysql-ssl">SSL / TLS Mode</label>
+                  <select
+                    id="mysql-ssl"
+                    value={mysqlForm.ssl}
+                    onChange={(e) => setMysqlForm((p) => ({ ...p, ssl: e.target.value }))}
+                  >
+                    <option value="auto">Auto (SSL on for Aiven / Cloud, off for localhost)</option>
+                    <option value="true">Always Require SSL (Aiven.io)</option>
+                    <option value="false">Disable SSL</option>
+                  </select>
                 </div>
                 <div style={{ gridColumn: '1 / -1', display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
                   <button type="submit" className="btn btn--primary btn--sm" disabled={connectingDb}>
