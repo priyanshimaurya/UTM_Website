@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import multer from 'multer';
-import { ensureBlogDatabase, getDbStatus, getPool, mapBlogRow } from './db.js';
+import { ensureBlogDatabase, ENV_PATH, getDbStatus, getPool, mapBlogRow } from './db.js';
 
 const sessions = new Map();
 const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
@@ -218,6 +218,53 @@ export function createBlogRouter(rootDir) {
       return res.status(503).json({ ok: false, db: status, error: status.error });
     }
     return res.json({ ok: true, db: status });
+  });
+
+  router.post('/admin/db/configure', requireAdmin, async (req, res) => {
+    const host = String(req.body?.host || '127.0.0.1').trim();
+    const port = String(req.body?.port || '3306').trim();
+    const user = String(req.body?.user || 'root').trim();
+    const password = String(req.body?.password ?? '');
+    const database = String(req.body?.database || 'umt_packaging').trim();
+
+    if (!host || !user || !database) {
+      return res.status(400).json({ ok: false, error: 'Host, User, and Database are required.' });
+    }
+
+    try {
+      const examplePath = path.join(rootDir, '.env.example');
+      let envContent = '';
+      if (fs.existsSync(ENV_PATH)) {
+        envContent = fs.readFileSync(ENV_PATH, 'utf8');
+      } else if (fs.existsSync(examplePath)) {
+        envContent = fs.readFileSync(examplePath, 'utf8');
+      }
+
+      const upsertEnvLine = (src, key, val) => {
+        const quoted = /[\s#$]/.test(val) ? `'${val.replaceAll("'", "\\'")}'` : val;
+        const regex = new RegExp(`^${key}=.*$`, 'm');
+        if (regex.test(src)) {
+          return src.replace(regex, `${key}=${quoted}`);
+        }
+        return `${src.trimEnd()}\n${key}=${quoted}\n`;
+      };
+
+      envContent = upsertEnvLine(envContent, 'MYSQL_HOST', host);
+      envContent = upsertEnvLine(envContent, 'MYSQL_PORT', port);
+      envContent = upsertEnvLine(envContent, 'MYSQL_USER', user);
+      envContent = upsertEnvLine(envContent, 'MYSQL_PASSWORD', password);
+      envContent = upsertEnvLine(envContent, 'MYSQL_DATABASE', database);
+      fs.writeFileSync(ENV_PATH, envContent, 'utf8');
+
+      await ensureBlogDatabase();
+      const status = getDbStatus();
+      if (!status.connected) {
+        return res.status(503).json({ ok: false, db: status, error: status.error });
+      }
+      return res.json({ ok: true, db: status });
+    } catch (err) {
+      return res.status(500).json({ ok: false, error: err.message });
+    }
   });
 
   // List available built-in + uploaded images for quick selection

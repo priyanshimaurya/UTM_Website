@@ -119,6 +119,14 @@ export default function AdminBlogPanel({
   const [authError, setAuthError] = useState('');
 
   const [dbStatus, setDbStatus] = useState(null);
+  const [mysqlForm, setMysqlForm] = useState({
+    host: '127.0.0.1',
+    port: '3306',
+    user: 'root',
+    password: '',
+    database: 'umt_packaging',
+  });
+  const [connectingDb, setConnectingDb] = useState(false);
   const [adminBlogs, setAdminBlogs] = useState([]);
   const [assetsList, setAssetsList] = useState([]);
   const [loadingBlogs, setLoadingBlogs] = useState(false);
@@ -234,6 +242,38 @@ export default function AdminBlogPanel({
       onBlogsChanged?.();
     } else {
       setNotice({ type: 'error', text: data.error || 'Could not connect to MySQL.' });
+    }
+  };
+
+  const handleConfigureMysql = async (e) => {
+    e.preventDefault();
+    setNotice(null);
+    setConnectingDb(true);
+    try {
+      const res = await fetch('/api/admin/db/configure', {
+        method: 'POST',
+        headers: authHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(mysqlForm),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (data.db) setDbStatus(data.db);
+      if (res.ok && data.ok) {
+        setNotice({
+          type: 'success',
+          text: 'MySQL connected, saved to .env, and blogs initialized cleanly!',
+        });
+        await loadAdminWorkspace();
+        onBlogsChanged?.();
+      } else {
+        setNotice({
+          type: 'error',
+          text: data.error || 'Could not connect to MySQL. Please verify password & MYSQL80 service.',
+        });
+      }
+    } catch (err) {
+      setNotice({ type: 'error', text: err.message || 'Could not reach backend server.' });
+    } finally {
+      setConnectingDb(false);
     }
   };
 
@@ -573,6 +613,63 @@ export default function AdminBlogPanel({
             >
               {notice.type === 'success' && <CheckCircle2 size={16} aria-hidden="true" />}
               <span>{notice.text}</span>
+            </div>
+          )}
+
+          {dbStatus && !dbStatus.connected && (
+            <div className="admin-card" style={{ marginBottom: '1rem', borderColor: '#FECACA', background: '#FFFDFD' }}>
+              <div className="admin-card__head">
+                <h3 style={{ color: '#991B1B' }}>Connect Local MySQL Database</h3>
+              </div>
+              <p style={{ margin: '0 0 0.85rem', fontSize: '0.85rem', color: 'var(--umt-ink-muted)' }}>
+                Enter your local MySQL 8 password below (for this folder&rsquo;s <code>.env</code>) to
+                create <code>{mysqlForm.database}.blogs</code> and load all articles automatically:
+              </p>
+              <form onSubmit={handleConfigureMysql} className="form-grid form-grid--2">
+                <div className="field">
+                  <label htmlFor="mysql-host">Host</label>
+                  <input
+                    id="mysql-host"
+                    type="text"
+                    value={mysqlForm.host}
+                    onChange={(e) => setMysqlForm((p) => ({ ...p, host: e.target.value }))}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="mysql-port">Port</label>
+                  <input
+                    id="mysql-port"
+                    type="text"
+                    value={mysqlForm.port}
+                    onChange={(e) => setMysqlForm((p) => ({ ...p, port: e.target.value }))}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="mysql-user">MySQL User</label>
+                  <input
+                    id="mysql-user"
+                    type="text"
+                    value={mysqlForm.user}
+                    onChange={(e) => setMysqlForm((p) => ({ ...p, user: e.target.value }))}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="mysql-pass">MySQL Password *</label>
+                  <input
+                    id="mysql-pass"
+                    type="password"
+                    value={mysqlForm.password}
+                    onChange={(e) => setMysqlForm((p) => ({ ...p, password: e.target.value }))}
+                    placeholder="Enter your MySQL password (e.g. pass123)"
+                  />
+                </div>
+                <div style={{ gridColumn: '1 / -1', display: 'flex', gap: '0.6rem', alignItems: 'center' }}>
+                  <button type="submit" className="btn btn--primary btn--sm" disabled={connectingDb}>
+                    <Database size={14} aria-hidden="true" />
+                    <span>{connectingDb ? 'Connecting...' : 'Save to .env & Connect MySQL'}</span>
+                  </button>
+                </div>
+              </form>
             </div>
           )}
 

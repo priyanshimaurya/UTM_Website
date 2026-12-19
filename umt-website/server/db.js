@@ -6,7 +6,7 @@ import { BLOG_POSTS as DEFAULT_BLOG_POSTS } from '../src/data/defaultBlogs.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ENV_PATH = path.resolve(__dirname, '..', '.env');
+export const ENV_PATH = path.resolve(__dirname, '..', '.env');
 
 let pool = null;
 let lastDbError = null;
@@ -60,6 +60,12 @@ export async function ensureBlogDatabase() {
     pool = null;
   }
   const cfg = getMysqlConfig();
+  if (cfg.password === 'your-mysql-password') {
+    lastDbError = 'Replace MYSQL_PASSWORD=your-mysql-password with your local MySQL password (or enter it in Admin Panel below).';
+    initialized = false;
+    console.warn(`[MySQL] ${lastDbError}`);
+    return null;
+  }
   try {
     const bootstrapConn = await mysql.createConnection({
       host: cfg.host,

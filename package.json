@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "postinstall": "npm --prefix umt-website install",
+    "setup": "npm --prefix umt-website install",
     "dev": "npm --prefix umt-website run dev",
     "build": "npm --prefix umt-website run build",
     "start": "npm --prefix umt-website start",
