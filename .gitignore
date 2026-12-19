@@ -1,0 +1,17 @@
+# Dependencies & build output
+**/node_modules/
+**/dist/
+.vite/
+
+# Environment secrets & runtime customer quote logs
+**/.env
+umt-website/.env
+umt-website/server/data/quotes.json
+*.log
+
+# Large raw marketing media outside the website app
+Company Stuff/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
