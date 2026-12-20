@@ -12,6 +12,7 @@ import {
   Phone,
   User,
 } from 'lucide-react';
+import { resolveMediaUrl } from '../utils/api.js';
 
 function toSectionId(heading) {
   return heading
@@ -131,7 +132,7 @@ export default function BlogsPage({
 
               <div className="blog-article-content">
                 <figure className="blog-hero-figure">
-                  <img src={activePost.image} alt={activePost.title} />
+                  <img src={resolveMediaUrl(activePost.image)} alt={activePost.title} />
                 </figure>
 
                 <div className="blog-sections-stack">
@@ -356,7 +357,7 @@ export default function BlogsPage({
               onClick={() => onSelectPost(featuredPost.slug)}
             >
               <div className="blog-featured-card__media">
-                <img src={featuredPost.image} alt={featuredPost.title} />
+                <img src={resolveMediaUrl(featuredPost.image)} alt={featuredPost.title} />
               </div>
               <div className="blog-featured-card__body">
                 <div className="blog-card__meta" style={{ marginBottom: '0.65rem' }}>
@@ -383,7 +384,7 @@ export default function BlogsPage({
                 onClick={() => onSelectPost(post.slug)}
               >
                 <div className="blog-card__media">
-                  <img src={post.image} alt={post.title} loading="lazy" />
+                  <img src={resolveMediaUrl(post.image)} alt={post.title} loading="lazy" />
                 </div>
                 <div className="blog-card__body">
                   <div className="blog-card__meta">

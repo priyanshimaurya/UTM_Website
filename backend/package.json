@@ -1,0 +1,21 @@
+{
+  "name": "umt-packaging-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Usha Machine Tools (UMT) — Express Backend (Quote Notifications, Gmail SMTP & MySQL Blog CMS)",
+  "scripts": {
+    "postinstall": "node setupEnv.js",
+    "prestart": "node setupEnv.js",
+    "predev": "node setupEnv.js",
+    "dev": "node index.js",
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.1.0",
+    "multer": "^2.1.1",
+    "mysql2": "^3.16.0",
+    "nodemailer": "^7.0.3"
+  }
+}

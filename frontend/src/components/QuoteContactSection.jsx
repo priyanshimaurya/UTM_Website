@@ -10,6 +10,7 @@ import {
   Send,
 } from 'lucide-react';
 import { GMB_MAP_EMBED_URL, GMB_MAP_URL } from '../data/seoData.js';
+import { apiUrl } from '../utils/api.js';
 
 function formatShortDateTime(date = new Date()) {
   const dd = String(date.getDate()).padStart(2, '0');
@@ -123,7 +124,7 @@ export default function QuoteContactSection({
     const successText = `Thank you for choosing Usha Machine Tools, ${cleanName}! Your inquiry (${submittedDateTime}) has been received.`;
 
     try {
-      const res = await fetch('/api/quote-inquiry', {
+      const res = await fetch(apiUrl('/api/quote-inquiry'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(values),

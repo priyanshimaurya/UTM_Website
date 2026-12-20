@@ -3,11 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import mysql from 'mysql2/promise';
-import { BLOG_POSTS as DEFAULT_BLOG_POSTS } from '../src/data/defaultBlogs.js';
+import { BLOG_POSTS as DEFAULT_BLOG_POSTS } from './defaultBlogs.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-export const ENV_PATH = path.resolve(__dirname, '..', '.env');
+export const ENV_PATH = path.join(__dirname, '.env');
 
 let pool = null;
 let lastDbError = null;

@@ -100,10 +100,28 @@ function normalizeSections(raw) {
     .filter(Boolean);
 }
 
-export function createBlogRouter(rootDir) {
+const BUILTIN_FRONTEND_ASSETS = [
+  'uns-1200.webp',
+  'uns-1500.webp',
+  'uns-750.webp',
+  'uns-1200-ionized.jpg',
+  'unj-300.webp',
+  'rotary-bottle-unscrambler.jpg',
+  'sfm-240.webp',
+  'sfm-330.webp',
+  'sbm-series.jpg',
+  'sor-1.webp',
+  'air-conveyor.jpg',
+  'vacuum-conveyor.jpg',
+  'roller-conveyor.jpg',
+  'slat-conveyor.jpg',
+  'belt-conveyor.png',
+];
+
+export function createBlogRouter(backendDir) {
   const router = express.Router();
-  const uploadDir = path.join(rootDir, 'public', 'uploads', 'blogs');
-  const assetsDir = path.join(rootDir, 'public', 'assets');
+  const uploadDir = path.join(backendDir, 'uploads', 'blogs');
+  const assetsDir = path.resolve(backendDir, '..', 'frontend', 'public', 'assets');
   fs.mkdirSync(uploadDir, { recursive: true });
 
   const storage = multer.diskStorage({
@@ -238,7 +256,7 @@ export function createBlogRouter(rootDir) {
     }
 
     try {
-      const examplePath = path.join(rootDir, '.env.example');
+      const examplePath = path.join(backendDir, '.env.example');
       let envContent = '';
       if (fs.existsSync(ENV_PATH)) {
         envContent = fs.readFileSync(ENV_PATH, 'utf8');
@@ -296,6 +314,10 @@ export function createBlogRouter(rootDir) {
         if (allowedExt.test(file) && !file.includes('logo')) {
           images.push({ label: file, url: `/assets/${file}`, group: 'Website Assets' });
         }
+      }
+    } else {
+      for (const file of BUILTIN_FRONTEND_ASSETS) {
+        images.push({ label: file, url: `/assets/${file}`, group: 'Website Assets' });
       }
     }
 

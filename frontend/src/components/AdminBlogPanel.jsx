@@ -16,6 +16,7 @@ import {
   Trash2,
   Upload,
 } from 'lucide-react';
+import { apiUrl, resolveMediaUrl } from '../utils/api.js';
 
 const TOKEN_KEY = 'umt_admin_token';
 
@@ -149,8 +150,8 @@ export default function AdminBlogPanel({
     setLoadingBlogs(true);
     try {
       const [blogsRes, assetsRes] = await Promise.all([
-        fetch('/api/admin/blogs', { headers: { Authorization: `Bearer ${activeToken}` } }),
-        fetch('/api/admin/assets', { headers: { Authorization: `Bearer ${activeToken}` } }),
+        fetch(apiUrl('/api/admin/blogs'), { headers: { Authorization: `Bearer ${activeToken}` } }),
+        fetch(apiUrl('/api/admin/assets'), { headers: { Authorization: `Bearer ${activeToken}` } }),
       ]);
 
       if (blogsRes.status === 401) {
@@ -198,7 +199,7 @@ export default function AdminBlogPanel({
     setAuthError('');
     setAuthLoading(true);
     try {
-      const res = await fetch('/api/admin/login', {
+      const res = await fetch(apiUrl('/api/admin/login'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -221,7 +222,7 @@ export default function AdminBlogPanel({
 
   const handleLogout = async () => {
     try {
-      await fetch('/api/admin/logout', { method: 'POST', headers: authHeaders() });
+      await fetch(apiUrl('/api/admin/logout'), { method: 'POST', headers: authHeaders() });
     } catch {
       // Ignore network errors on logout
     }
@@ -232,7 +233,7 @@ export default function AdminBlogPanel({
 
   const handleReconnectDb = async () => {
     setNotice(null);
-    const res = await fetch('/api/admin/db/reconnect', {
+    const res = await fetch(apiUrl('/api/admin/db/reconnect'), {
       method: 'POST',
       headers: authHeaders(),
     });
@@ -252,7 +253,7 @@ export default function AdminBlogPanel({
     setNotice(null);
     setConnectingDb(true);
     try {
-      const res = await fetch('/api/admin/db/configure', {
+      const res = await fetch(apiUrl('/api/admin/db/configure'), {
         method: 'POST',
         headers: authHeaders({ 'Content-Type': 'application/json' }),
         body: JSON.stringify(mysqlForm),
@@ -289,7 +290,7 @@ export default function AdminBlogPanel({
     try {
       const form = new FormData();
       form.append('image', file);
-      const res = await fetch('/api/admin/upload', {
+      const res = await fetch(apiUrl('/api/admin/upload'), {
         method: 'POST',
         headers: authHeaders(),
         body: form,
@@ -328,7 +329,7 @@ export default function AdminBlogPanel({
       };
       const isEdit = Boolean(draft.id);
       const res = await fetch(
-        isEdit ? `/api/admin/blogs/${draft.id}` : '/api/admin/blogs',
+        apiUrl(isEdit ? `/api/admin/blogs/${draft.id}` : '/api/admin/blogs'),
         {
           method: isEdit ? 'PUT' : 'POST',
           headers: authHeaders({ 'Content-Type': 'application/json' }),
@@ -361,7 +362,7 @@ export default function AdminBlogPanel({
   const handleDelete = async (id) => {
     setNotice(null);
     try {
-      const res = await fetch(`/api/admin/blogs/${id}`, {
+      const res = await fetch(apiUrl(`/api/admin/blogs/${id}`), {
         method: 'DELETE',
         headers: authHeaders(),
       });
@@ -587,7 +588,7 @@ export default function AdminBlogPanel({
                       setNotice(null);
                     }}
                   >
-                    <img src={item.image} alt="" className="admin-post-item__thumb" />
+                    <img src={resolveMediaUrl(item.image)} alt="" className="admin-post-item__thumb" />
                     <div className="admin-post-item__info">
                       <div className="admin-post-item__meta">
                         <span className="admin-status-badge" data-status={item.status}>
@@ -894,7 +895,10 @@ export default function AdminBlogPanel({
               <h3>2. Cover Image (Upload New File or Pick Existing)</h3>
               <div className="admin-image-row">
                 <div className="admin-image-preview">
-                  <img src={draft.image || '/assets/uns-1200.webp'} alt="Blog cover preview" />
+                  <img
+                    src={resolveMediaUrl(draft.image || '/assets/uns-1200.webp')}
+                    alt="Blog cover preview"
+                  />
                 </div>
 
                 <div className="form-grid" style={{ flex: 1 }}>

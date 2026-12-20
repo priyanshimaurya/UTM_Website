@@ -5,6 +5,9 @@
 
 # Environment secrets & runtime customer quote logs
 **/.env
+backend/.env
+frontend/.env
+backend/data/quotes.json
 umt-website/.env
 umt-website/server/data/quotes.json
 *.log

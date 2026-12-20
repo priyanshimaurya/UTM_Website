@@ -21,6 +21,7 @@ import {
   buildFaqJsonLd,
   buildProductJsonLd,
 } from './utils/seo.js';
+import { apiUrl } from './utils/api.js';
 import Navbar from './components/Navbar.jsx';
 import HeroSpotlight from './components/HeroSpotlight.jsx';
 import BottleUnscramblerSection from './components/BottleUnscramblerSection.jsx';
@@ -97,7 +98,7 @@ export default function App() {
 
   const refreshBlogsFromApi = useCallback(async () => {
     try {
-      const res = await fetch('/api/blogs');
+      const res = await fetch(apiUrl('/api/blogs'));
       if (!res.ok) return;
       const data = await res.json().catch(() => ({}));
       if (data.ok && Array.isArray(data.blogs) && data.blogs.length > 0) {

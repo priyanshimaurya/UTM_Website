@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/linear-bottle-un-scrambler",
+      "destination": "/linear-bottle-unscrambler",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!assets/|brochures/|uploads/|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
+      "destination": "/index.html"
+    }
+  ]
+}
