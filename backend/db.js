@@ -13,6 +13,22 @@ let pool = null;
 let lastDbError = null;
 let initialized = false;
 
+export function reloadEnvSafely() {
+  if (!fs.existsSync(ENV_PATH)) return;
+  try {
+    const parsed = dotenv.parse(fs.readFileSync(ENV_PATH, 'utf8'));
+    for (const [key, val] of Object.entries(parsed)) {
+      const trimmed = String(val ?? '').trim();
+      const isPlaceholder = !trimmed || /^(replace-|your-)/i.test(trimmed);
+      if (!isPlaceholder || !process.env[key]) {
+        process.env[key] = val;
+      }
+    }
+  } catch {
+    // Ignore malformed .env read errors cleanly
+  }
+}
+
 function buildSslOption(host, sslEnv, caCertOrPath) {
   const isLocal = host === '127.0.0.1' || host === 'localhost' || host === '::1';
   const mode = String(sslEnv || 'auto').trim().toLowerCase();
@@ -100,7 +116,7 @@ export function mapBlogRow(row) {
 }
 
 export async function ensureBlogDatabase() {
-  dotenv.config({ path: ENV_PATH, override: true });
+  reloadEnvSafely();
   if (pool) {
     await pool.end().catch(() => {});
     pool = null;

@@ -275,6 +275,7 @@ export function createBlogRouter(backendDir) {
 
       if (serviceUri) {
         envContent = upsertEnvLine(envContent, 'MYSQL_URL', serviceUri);
+        process.env.MYSQL_URL = serviceUri;
       } else {
         envContent = upsertEnvLine(envContent, 'MYSQL_URL', '');
         envContent = upsertEnvLine(envContent, 'MYSQL_HOST', host);
@@ -283,6 +284,13 @@ export function createBlogRouter(backendDir) {
         envContent = upsertEnvLine(envContent, 'MYSQL_PASSWORD', password);
         envContent = upsertEnvLine(envContent, 'MYSQL_DATABASE', database);
         envContent = upsertEnvLine(envContent, 'MYSQL_SSL', ssl);
+        process.env.MYSQL_URL = '';
+        process.env.MYSQL_HOST = host;
+        process.env.MYSQL_PORT = port;
+        process.env.MYSQL_USER = user;
+        process.env.MYSQL_PASSWORD = password;
+        process.env.MYSQL_DATABASE = database;
+        process.env.MYSQL_SSL = ssl;
       }
       fs.writeFileSync(ENV_PATH, envContent, 'utf8');
 
