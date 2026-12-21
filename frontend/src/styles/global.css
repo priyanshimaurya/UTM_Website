@@ -4693,7 +4693,7 @@ dialog.spec-dialog::backdrop {
 }
 
 .admin-panel-main {
-  padding-top: 4.5rem;
+  padding-top: 4.75rem;
   padding-bottom: 3.5rem;
   background: var(--umt-surface-alt);
   min-height: 85vh;
@@ -4753,6 +4753,7 @@ dialog.spec-dialog::backdrop {
 
 .admin-topbar__actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
 }
@@ -4763,25 +4764,20 @@ dialog.spec-dialog::backdrop {
   align-items: start;
 }
 
-@media (min-width: 980px) {
-  .admin-workspace {
-    grid-template-columns: 320px minmax(0, 1fr);
-  }
-}
-
 .admin-sidebar {
   background: #FFFFFF;
   border: 1px solid var(--umt-border);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  position: sticky;
-  top: 5.5rem;
+  min-width: 0;
 }
 
 .admin-sidebar__head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
   padding: 0.95rem 1.1rem;
   border-bottom: 1px solid var(--umt-border);
 }
@@ -4793,8 +4789,28 @@ dialog.spec-dialog::backdrop {
 
 .admin-post-list {
   display: grid;
-  max-height: 70vh;
+  max-height: 260px;
   overflow-y: auto;
+}
+
+.admin-editor {
+  min-width: 0;
+  scroll-margin-top: 6rem;
+}
+
+@media (min-width: 980px) {
+  .admin-workspace {
+    grid-template-columns: 320px minmax(0, 1fr);
+  }
+
+  .admin-sidebar {
+    position: sticky;
+    top: 6.25rem;
+  }
+
+  .admin-post-list {
+    max-height: 70vh;
+  }
 }
 
 .admin-empty {
@@ -4923,6 +4939,7 @@ dialog.spec-dialog::backdrop {
 
 .admin-card__head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
@@ -4960,6 +4977,7 @@ dialog.spec-dialog::backdrop {
 }
 
 .admin-asset-select {
+  width: 100%;
   max-width: 240px;
   padding: 0.35rem 0.6rem;
   border-radius: var(--radius-sm);
@@ -5009,7 +5027,13 @@ dialog.spec-dialog::backdrop {
 
 .admin-table-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  grid-template-columns: 1fr;
   gap: 0.45rem;
   align-items: center;
+}
+
+@media (min-width: 640px) {
+  .admin-table-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  }
 }

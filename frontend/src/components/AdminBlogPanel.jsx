@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -139,6 +139,15 @@ export default function AdminBlogPanel({
   const [uploading, setUploading] = useState(false);
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [notice, setNotice] = useState(null);
+  const editorRef = useRef(null);
+
+  const scrollToEditorOnMobile = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 980) {
+      requestAnimationFrame(() => {
+        editorRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+  };
 
   const authHeaders = (extra = {}) => ({
     Authorization: `Bearer ${token}`,
@@ -563,7 +572,9 @@ export default function AdminBlogPanel({
               className="btn btn--primary btn--xs"
               onClick={() => {
                 setDraft(createEmptyPost());
+                setConfirmDeleteId(null);
                 setNotice(null);
+                scrollToEditorOnMobile();
               }}
             >
               <Plus size={14} aria-hidden="true" />
@@ -590,6 +601,7 @@ export default function AdminBlogPanel({
                       setDraft(cloneForEditor(item));
                       setConfirmDeleteId(null);
                       setNotice(null);
+                      scrollToEditorOnMobile();
                     }}
                   >
                     <img src={resolveMediaUrl(item.image)} alt="" className="admin-post-item__thumb" />
@@ -609,7 +621,7 @@ export default function AdminBlogPanel({
           </div>
         </aside>
 
-        <section className="admin-editor">
+        <section ref={editorRef} className="admin-editor">
           {notice && (
             <div
               className={`form-status ${
