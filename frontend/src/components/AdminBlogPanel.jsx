@@ -206,7 +206,11 @@ export default function AdminBlogPanel({
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
-        setAuthError(data.error || 'Login failed.');
+        const missingBackendMsg =
+          !import.meta.env.VITE_API_BASE_URL && window.location.hostname !== 'localhost'
+            ? 'Backend URL not linked on frontend. Set VITE_API_BASE_URL in Vercel Environment Variables and Redeploy.'
+            : `Login failed (HTTP ${res.status}).`;
+        setAuthError(data.error || missingBackendMsg);
         return;
       }
       localStorage.setItem(TOKEN_KEY, data.token);
