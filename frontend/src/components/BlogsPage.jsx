@@ -66,7 +66,7 @@ export default function BlogsPage({
                   onClick={onOpenAdmin}
                   style={{ marginLeft: '0.4rem' }}
                 >
-                  Edit in Admin
+                  Edit Blog
                 </button>
               )}
             </div>
