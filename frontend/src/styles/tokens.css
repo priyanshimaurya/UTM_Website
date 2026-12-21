@@ -35,7 +35,7 @@
   --shadow-md: 0 8px 24px -6px rgb(24 23 22 / 0.1);
   --shadow-lg: 0 20px 48px -12px rgb(24 23 22 / 0.18);
 
-  --header-height: clamp(64px, 5.5vw, 76px);
+  --header-height: clamp(72px, 6.2vw, 88px);
   --container-max: 1240px;
 }
 
