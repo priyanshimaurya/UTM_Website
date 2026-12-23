@@ -458,7 +458,7 @@ export default function AdminBlogPanel({
               </span>
               <div>
                 <h1>Blog Admin Panel</h1>
-                <p>MySQL Content Manager · Usha Machine Tools</p>
+                <p>Content Manager · Usha Machine Tools</p>
               </div>
             </div>
 
@@ -525,19 +525,15 @@ export default function AdminBlogPanel({
               <span>View Live Blogs</span>
             </button>
             <div>
-              <h1 className="admin-topbar__title">Blog CMS Admin Panel (MySQL)</h1>
-              <div className="admin-db-pill" data-connected={dbStatus?.connected ? 'true' : 'false'}>
-                <Database size={13} aria-hidden="true" />
-                {dbStatus?.connected ? (
+              <h1 className="admin-topbar__title">Blog CMS Admin Panel</h1>
+              {dbStatus && !dbStatus.connected && (
+                <div className="admin-db-pill" data-connected="false">
+                  <Database size={13} aria-hidden="true" />
                   <span>
-                    MySQL Connected · {dbStatus.database}.blogs ({adminBlogs.length} articles)
+                    Database Not Connected ({dbStatus.error || 'Check database settings'})
                   </span>
-                ) : (
-                  <span>
-                    MySQL Not Connected ({dbStatus?.error || 'Check MYSQL_PASSWORD in .env'})
-                  </span>
-                )}
-              </div>
+                </div>
+              )}
             </div>
           </div>
 
@@ -546,10 +542,10 @@ export default function AdminBlogPanel({
               type="button"
               className="btn btn--outline btn--xs"
               onClick={handleReconnectDb}
-              title="Reconnect MySQL & Initialize Schema"
+              title="Refresh Articles"
             >
               <RefreshCw size={13} aria-hidden="true" />
-              <span>Sync MySQL</span>
+              <span>Refresh</span>
             </button>
             <button
               type="button"
