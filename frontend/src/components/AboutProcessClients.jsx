@@ -282,7 +282,7 @@ export default function AboutProcessClients({
                   title={client.name}
                   aria-hidden={idx >= rowOne.length ? 'true' : undefined}
                 >
-                  <img src={client.logo} alt={idx >= rowOne.length ? '' : client.name} loading="lazy" />
+                  <img src={client.logo} alt={client.name} loading="lazy" />
                 </div>
               ))}
             </div>
@@ -295,7 +295,7 @@ export default function AboutProcessClients({
                   title={client.name}
                   aria-hidden={idx >= rowTwo.length ? 'true' : undefined}
                 >
-                  <img src={client.logo} alt={idx >= rowTwo.length ? '' : client.name} loading="lazy" />
+                  <img src={client.logo} alt={client.name} loading="lazy" />
                 </div>
               ))}
             </div>

@@ -201,7 +201,7 @@ export default function BottleUnscramblerSection({
                     <div className="hierarchy-child-hero">
                       {previewMachine && (
                         <div className="hierarchy-child-thumb">
-                          <img src={previewMachine.image} alt="" aria-hidden="true" />
+                          <img src={previewMachine.image} alt={previewMachine.name || sec.title} aria-hidden="true" />
                         </div>
                       )}
                       <div>

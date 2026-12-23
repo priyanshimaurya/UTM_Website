@@ -604,7 +604,11 @@ export default function AdminBlogPanel({
                       scrollToEditorOnMobile();
                     }}
                   >
-                    <img src={resolveMediaUrl(item.image)} alt="" className="admin-post-item__thumb" />
+                    <img
+                      src={resolveMediaUrl(item.image)}
+                      alt={item.title || 'Article thumbnail'}
+                      className="admin-post-item__thumb"
+                    />
                     <div className="admin-post-item__info">
                       <div className="admin-post-item__meta">
                         <span className="admin-status-badge" data-status={item.status}>
