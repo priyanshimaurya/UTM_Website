@@ -40,7 +40,7 @@ export default function Footer({ company, onOpenBlogs, onNavigatePath }) {
 
             <div className="footer-social-links">
               <a
-                href={company.linkedinUrl || 'https://www.linkedin.com/company/ushamachinetools/'}
+                href={company.linkedinUrl || 'https://www.linkedin.com/company/usha-machine-tools-packaging'}
                 target="_blank"
                 rel="noreferrer"
               >

@@ -10,7 +10,7 @@ export const COMPANY_INFO = {
   experienceYears: '40+',
   machinesInstalled: '450+',
   hours: 'Monday–Saturday, 8:30 AM–7:00 PM; Sunday closed',
-  linkedinUrl: 'https://www.linkedin.com/company/ushamachinetools/',
+  linkedinUrl: 'https://www.linkedin.com/company/usha-machine-tools-packaging',
   youtubeUrl: 'https://www.youtube.com/@USHA_MACHINE_TOOLS',
   mapUrl: 'https://maps.google.com/maps?cid=5008944211206604803',
   aboutSummary:

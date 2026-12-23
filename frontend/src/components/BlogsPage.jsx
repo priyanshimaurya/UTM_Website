@@ -205,7 +205,7 @@ export default function BlogsPage({
                     Automation, Usha Machine Tools (Vasai East, Mumbai).
                   </div>
                   <a
-                    href="https://www.linkedin.com/company/ushamachinetools/"
+                    href="https://www.linkedin.com/company/usha-machine-tools-packaging"
                     target="_blank"
                     rel="noreferrer"
                     className="btn btn--outline btn--xs"
