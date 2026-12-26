@@ -266,24 +266,6 @@ export default function QuoteContactSection({
                 <ExternalLink size={13} aria-hidden="true" />
               </a>
             </div>
-
-            <div className="contact-card__deliverables">
-              <div className="contact-card__deliverables-title">Every Consultation Includes</div>
-              <ul>
-                <li>
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                  <span>Container &amp; line speed validation</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                  <span>Plant-specific 2D CAD footprint layout</span>
-                </li>
-                <li>
-                  <CheckCircle2 size={14} aria-hidden="true" />
-                  <span>Commercial proposal &amp; lead-time schedule</span>
-                </li>
-              </ul>
-            </div>
           </div>
 
           <div className="quote-form-card">

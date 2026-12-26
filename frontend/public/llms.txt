@@ -24,7 +24,7 @@
 - Vision Based Bottle Orientation Systems (SOR-1, SOR-2): https://www.umtpackaging.com/vision-based-orientation-solutions
 - String Folding Machines (SFM-240 / FZ-240-1, SFM-330 / FZ-330-1): https://www.umtpackaging.com/string-folding-machine
 - Soap Billeting Machines (SBM-2, SBM-3, SBM-4, SBM-6): https://www.umtpackaging.com/soap-billeting-machine
-- Packaging Conveyor Systems (Air, Vacuum, Roller, Slat, Belt): https://www.umtpackaging.com/conveyor-solutions
+- Packaging Conveyor Systems (Air, Vacuum, Roller, Slat, Belt): https://www.umtpackaging.com/#conveyors
 - Automatic Bottle Feeding Systems: https://www.umtpackaging.com/bottle-feeding-system
 - End-of-Line Packaging Automation: https://www.umtpackaging.com/end-of-line-packaging-automation
 

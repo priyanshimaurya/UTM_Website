@@ -1,33 +1,15 @@
-import { useState } from 'react';
 import {
   ArrowRight,
   Award,
-  Building2,
   ClipboardList,
-  Clock,
-  Factory,
-  Layers,
-  Mail,
-  MapPin,
+  Compass,
   MessageSquare,
-  Phone,
+  Settings,
   ShieldCheck,
   Sliders,
-  Settings,
+  Target,
   Wrench,
 } from 'lucide-react';
-import { BUSINESS_KEY_FACTS } from '../data/seoData.js';
-
-const FACT_ICONS = [
-  Building2,
-  Award,
-  Factory,
-  MapPin,
-  Layers,
-  Clock,
-  Phone,
-  Mail,
-];
 
 const STEP_ICONS = [
   ClipboardList,
@@ -42,263 +24,208 @@ export default function AboutProcessClients({
   company,
   processSteps,
   clients,
-  onNavigatePath,
+  onRequestQuote,
 }) {
-  const [activeStep, setActiveStep] = useState(null);
-
-  const half = Math.ceil((clients?.length ?? 0) / 2);
-  const rowOne = clients?.slice(0, half) ?? [];
-  const rowTwo = clients?.slice(half) ?? [];
-
   return (
     <>
-      <section id="about" className="section">
+      {/* Our Clients — Executive Elevated Logo Showcase */}
+      <section id="clients" className="section section--alt">
         <div className="container">
-          <div className="about-grid">
-            <div>
-              <span className="eyebrow">Heritage &amp; Engineering</span>
-              <h2 className="section-heading">
-                About {company.brandName} &amp; {company.subBrand}
-              </h2>
-              <p style={{ color: 'var(--umt-ink-muted)', marginBottom: '1rem' }}>
-                {company.aboutSummary}
-              </p>
-              <p style={{ color: 'var(--umt-ink-muted)', marginBottom: '1.5rem' }}>
-                {company.whatWeDo}
-              </p>
-
-              <div className="pillar-cards" style={{ marginBottom: '1.5rem' }}>
-                <div className="pillar-card">
-                  <h3>Our Mission</h3>
-                  <p>{company.mission}</p>
-                </div>
-                <div className="pillar-card">
-                  <h3>Our Vision</h3>
-                  <p>{company.vision}</p>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: '1.25rem',
-                  alignItems: 'center',
-                  padding: '1rem 1.25rem',
-                  background: 'var(--umt-surface-alt)',
-                  borderRadius: 'var(--radius-md)',
-                  border: '1px solid var(--umt-border)',
-                }}
-              >
-                <img
-                  src="/assets/umt-logo.png"
-                  alt="Usha Machine Tools logo"
-                  style={{ height: '42px', width: 'auto' }}
-                />
-                <img
-                  src="/assets/fagu-logo.png"
-                  alt="FAGU Packaging India Pvt. Ltd. logo"
-                  style={{ height: '38px', width: 'auto' }}
-                />
-              </div>
-            </div>
-
-            <div className="about-media-col">
-              <figure className="about-group-figure">
-                <img
-                  src="/assets/about-team-group.jpg"
-                  alt="Usha Machine Tools and FAGU Packaging India engineering and leadership team at exhibition booth"
-                  loading="lazy"
-                />
-                <figcaption className="about-group-caption">
-                  <strong>Usha Machine Tools &amp; FAGU Packaging India Team</strong>
-                  <span>35+ years of packaging machinery &amp; automation expertise</span>
-                </figcaption>
-              </figure>
-
-              <div className="pillar-card">
-                <h3>Built for Industrial Uptime</h3>
-                <p>
-                  Every machine pairs S.S. 304 contact parts with globally supported automation from
-                  Delta, Schneider, SMC, Baumer, Bonfiglioli, and Siemens / L&amp;T switchgears.
-                </p>
-              </div>
+          <div className="section-header-center reveal-on-scroll">
+            <span className="eyebrow">Trusted Worldwide</span>
+            <h2 className="section-heading">Our Clients</h2>
+            <p className="section-lead">
+              Partnering with leading FMCG, pharmaceutical, personal care, beverage, and
+              automotive lubricant brands across India and international markets.
+            </p>
+            <div className="clients-trust-pills" aria-label="Client highlights">
+              <span>Global &amp; Indian Leaders</span>
+              <span aria-hidden="true">·</span>
+              <span>FMCG, Pharma &amp; Lubricants</span>
+              <span aria-hidden="true">·</span>
+              <span>450+ Machines Installed</span>
             </div>
           </div>
 
-          <section className="key-facts-box" aria-label="Usha Machine Tools verified manufacturer profile">
-            <div className="key-facts-box__header">
-              <div className="key-facts-box__title-wrap">
-                <span className="key-facts-box__badge-icon" aria-hidden="true">
-                  <ShieldCheck size={18} />
-                </span>
-                <div>
-                  <h3 className="key-facts-box__title">Verified Manufacturer Profile</h3>
-                  <p className="key-facts-box__sub">
-                    Official Business &amp; Manufacturing Credentials · Usha Machine Tools
-                  </p>
+          <div className="clients-clean-grid reveal-on-scroll" aria-label="Client logos">
+            {clients?.map((client) => (
+              <article key={client.name} className="client-clean-tile" title={client.name}>
+                <div className="client-clean-tile__logo">
+                  <img src={client.logo} alt={client.name} loading="lazy" />
+                </div>
+                <span className="client-clean-tile__name">{client.name}</span>
+              </article>
+            ))}
+          </div>
+
+          <p className="clients-footer-note reveal-on-scroll">
+            Delivering long-term reliability and dedicated engineering support to packaging
+            plants worldwide since 1984.
+          </p>
+        </div>
+      </section>
+
+      {/* Our Process — Clean 6-Step Structure */}
+      <section id="process" className="section">
+        <div className="container">
+          <div className="section-header-center reveal-on-scroll">
+            <span className="eyebrow">How We Work</span>
+            <h2 className="section-heading">Our Process</h2>
+            <p className="section-lead">
+              From initial requirement understanding to installation and ongoing support —
+              delivered in six structured steps.
+            </p>
+          </div>
+
+          <div className="process-clean-grid reveal-on-scroll">
+            {processSteps?.map((item, idx) => {
+              const Icon = STEP_ICONS[idx] ?? Settings;
+              return (
+                <article key={item.step} className="process-clean-card">
+                  <div className="process-clean-card__top">
+                    <span className="process-clean-card__icon" aria-hidden="true">
+                      <Icon size={20} />
+                    </span>
+                    <span className="process-clean-card__num">{item.step}</span>
+                  </div>
+                  <h3 className="process-clean-card__title">{item.title}</h3>
+                  <p className="process-clean-card__desc">{item.description}</p>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* About Us — Highlighted Flagship Heritage Section */}
+      <section id="about" className="section section--alt">
+        <div className="container">
+          <div className="about-feature-card reveal-on-scroll">
+            <div className="about-grid">
+              <div>
+                <div className="about-heritage-pill">
+                  <Award size={14} aria-hidden="true" />
+                  <span>Est. {company.foundedUMT} · {company.experienceYears} Years Heritage</span>
+                </div>
+
+                <h2 className="section-heading" style={{ marginBottom: '0.85rem' }}>
+                  About {company.brandName}
+                </h2>
+                <p className="about-lead-copy">{company.aboutSummary}</p>
+                <p className="about-sub-copy">
+                  Together with <strong>{company.subBrand}</strong>, we combine precision
+                  engineering, tailored builds, and dependable service support for packaging
+                  plants across India and global markets.
+                </p>
+
+                <div className="about-milestones" aria-label="Company milestones">
+                  <div className="about-milestone">
+                    <strong>{company.foundedUMT}</strong>
+                    <span>UMT Founded</span>
+                  </div>
+                  <div className="about-milestone">
+                    <strong>{company.foundedFAGU}</strong>
+                    <span>FAGU Pvt. Ltd.</span>
+                  </div>
+                  <div className="about-milestone">
+                    <strong>{company.machinesInstalled || '450+'}</strong>
+                    <span>Installations</span>
+                  </div>
+                </div>
+
+                <div className="pillar-cards" style={{ marginBottom: '1.5rem' }}>
+                  <div className="about-mv-card">
+                    <div className="about-mv-card__head">
+                      <Target size={16} aria-hidden="true" />
+                      <h3>Our Mission</h3>
+                    </div>
+                    <p>{company.mission}</p>
+                  </div>
+                  <div className="about-mv-card">
+                    <div className="about-mv-card__head">
+                      <Compass size={16} aria-hidden="true" />
+                      <h3>Our Vision</h3>
+                    </div>
+                    <p>{company.vision}</p>
+                  </div>
+                </div>
+
+                <div className="about-bottom-bar">
+                  <div className="about-brand-strip">
+                    <img
+                      src="/assets/umt-logo.png"
+                      alt="Usha Machine Tools logo"
+                      style={{ height: '36px', width: 'auto' }}
+                    />
+                    <span className="about-brand-divider" aria-hidden="true" />
+                    <img
+                      src="/assets/fagu-logo.png"
+                      alt="FAGU Packaging India Pvt. Ltd. logo"
+                      style={{ height: '32px', width: 'auto' }}
+                    />
+                  </div>
+
+                  {onRequestQuote && (
+                    <button
+                      type="button"
+                      className="btn btn--primary btn--sm"
+                      onClick={() => onRequestQuote('General Consultation')}
+                    >
+                      <span>Talk to Our Team</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </button>
+                  )}
                 </div>
               </div>
-              <span className="key-facts-box__status">
-                Est. 1984 · 450+ Machines Installed
-              </span>
-            </div>
 
-            <dl className="key-facts-grid">
-              {BUSINESS_KEY_FACTS.map((item, idx) => {
-                const FactIcon = FACT_ICONS[idx] ?? Building2;
-                const isWide =
-                  item.label === 'Factory Address' || item.label === 'Product Lines';
-                return (
-                  <div
-                    key={item.label}
-                    className={`key-facts-row ${isWide ? 'key-facts-row--wide' : ''}`}
-                  >
-                    <dt>
-                      <FactIcon size={14} aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </dt>
-                    <dd>{item.value}</dd>
+              <div className="about-media-col">
+                <figure className="about-featured-figure">
+                  <div className="about-featured-figure__media">
+                    <img
+                      src="/assets/about-team-group.jpg"
+                      alt="Usha Machine Tools and FAGU Packaging India team"
+                      loading="lazy"
+                    />
                   </div>
-                );
-              })}
-            </dl>
-
-            {onNavigatePath && (
-              <div className="key-facts-links">
-                <span className="key-facts-links__label">Explore Key Hubs:</span>
-                <a
-                  href="/linear-bottle-unscrambler"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePath('/linear-bottle-unscrambler');
-                  }}
-                >
-                  <span>Linear Bottle Unscramblers</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </a>
-                <a
-                  href="/packaging-machine-manufacturer-mumbai"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePath('/packaging-machine-manufacturer-mumbai');
-                  }}
-                >
-                  <span>Mumbai Service Coverage</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </a>
-                <a
-                  href="/packaging-machine-manufacturer-vasai"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePath('/packaging-machine-manufacturer-vasai');
-                  }}
-                >
-                  <span>Vasai Factory &amp; Demos</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </a>
-                <a
-                  href="/faq"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigatePath('/faq');
-                  }}
-                >
-                  <span>25 Packaging FAQs</span>
-                  <ArrowRight size={13} aria-hidden="true" />
-                </a>
-              </div>
-            )}
-          </section>
-
-          <div className="process-section">
-            <div className="process-section__head">
-              <div>
-                <span className="eyebrow">End-to-End Delivery</span>
-                <h3 className="section-heading" style={{ fontSize: 'clamp(1.45rem, 2.6vw, 1.95rem)', marginBottom: '0.35rem' }}>
-                  Our 6-Step Engineering Process
-                </h3>
-                <p className="section-lead" style={{ fontSize: '0.96rem' }}>
-                  From initial container evaluation to installation and lifetime plant support — engineered in six structured phases.
-                </p>
-              </div>
-              <div className="process-progress-pill" aria-live="polite">
-                {activeStep === null ? (
-                  <>
-                    <strong>06</strong> Structured Phases
-                  </>
-                ) : (
-                  <>
-                    Phase <strong>0{activeStep + 1}</strong> / 0{processSteps.length}
-                  </>
-                )}
-              </div>
-            </div>
-
-            <div className="process-grid">
-              {processSteps.map((item, idx) => {
-                const Icon = STEP_ICONS[idx] ?? Settings;
-                const isActive = activeStep === idx;
-                return (
-                  <button
-                    key={item.step}
-                    type="button"
-                    className={`process-step ${isActive ? 'process-step--active' : ''}`}
-                    aria-pressed={isActive}
-                    onClick={() => setActiveStep((prev) => (prev === idx ? null : idx))}
-                  >
-                    <div className="process-step__head">
-                      <span className="process-step__icon" aria-hidden="true">
-                        <Icon size={19} />
-                      </span>
-                      <span className="process-step__num">STEP {item.step}</span>
+                  <figcaption className="about-featured-caption">
+                    <div>
+                      <strong>Usha Machine Tools &amp; FAGU Packaging India Team</strong>
+                      <span>Engineering, Manufacturing &amp; Customer Support</span>
                     </div>
-                    <h4 className="process-step__title">{item.title}</h4>
-                    <p className="process-step__desc">{item.description}</p>
-                    <div className="process-step__bar" aria-hidden="true" />
-                  </button>
-                );
-              })}
+                    <span className="about-caption-badge">40+ Yrs</span>
+                  </figcaption>
+                </figure>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <section id="clients" className="section section--alt">
-        <div className="container">
-          <span className="eyebrow">Trusted By Industry Leaders</span>
-          <h2 className="section-heading">Our Valued Clientele</h2>
-          <p className="section-lead">
-            Serving leading multinational and Indian FMCG, pharmaceutical, personal care,
-            beverage, adhesive, and automotive lubricant plants.
+      {/* Elevate CTA Banner — Refined Dark Contrast Band */}
+      <section className="cta-banner" aria-label="Call to action">
+        <div className="container cta-banner__inner">
+          <h2 className="cta-banner__title">Elevate Your Packaging Capabilities</h2>
+          <p className="cta-banner__text">
+            Discover how our tailored packaging machinery and conveyor systems can improve
+            efficiency, consistency, and throughput across your production line.
           </p>
-
-          <div className="clients-marquee" aria-label="Clientele logo showcase">
-            <div className="clients-track clients-track--left">
-              {[...rowOne, ...rowOne].map((client, idx) => (
-                <div
-                  key={`r1-${client.name}-${idx}`}
-                  className="client-tile"
-                  title={client.name}
-                  aria-hidden={idx >= rowOne.length ? 'true' : undefined}
-                >
-                  <img src={client.logo} alt={client.name} loading="lazy" />
-                </div>
-              ))}
-            </div>
-        
-            <div className="clients-track clients-track--right">
-              {[...rowTwo, ...rowTwo].map((client, idx) => (
-                <div
-                  key={`r2-${client.name}-${idx}`}
-                  className="client-tile"
-                  title={client.name}
-                  aria-hidden={idx >= rowTwo.length ? 'true' : undefined}
-                >
-                  <img src={client.logo} alt={client.name} loading="lazy" />
-                </div>
-              ))}
-            </div>
+          <div className="cta-banner__actions">
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => onRequestQuote && onRequestQuote('')}
+            >
+              <span>Get Started</span>
+              <ArrowRight size={16} aria-hidden="true" />
+            </button>
+            <a
+              href="/brochures/company-profile.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--outline-light"
+            >
+              Download Brochure
+            </a>
           </div>
         </div>
       </section>

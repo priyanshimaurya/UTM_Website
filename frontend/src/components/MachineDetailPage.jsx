@@ -26,11 +26,11 @@ export default function MachineDetailPage({
               className="btn btn--outline-light btn--xs"
               onClick={(e) => {
                 e.preventDefault();
-                onBackHome('bottle-unscrambler');
+                onBackHome('packaging-solutions');
               }}
             >
               <ArrowLeft size={14} aria-hidden="true" />
-              <span>Back to Bottle Un-Scrambler Solution</span>
+              <span>Back to Packaging Solutions</span>
             </a>
 
             <nav aria-label="Breadcrumb" className="machine-page-breadcrumb">
@@ -45,10 +45,10 @@ export default function MachineDetailPage({
               </a>
               <span aria-hidden="true">/</span>
               <a
-                href="/#bottle-unscrambler"
+                href="/#packaging-solutions"
                 onClick={(e) => {
                   e.preventDefault();
-                  onBackHome('bottle-unscrambler');
+                  onBackHome('packaging-solutions');
                 }}
               >
                 {machine.categoryLabel}
@@ -183,7 +183,8 @@ export default function MachineDetailPage({
                   {machine.name} Working Video
                 </h2>
                 <p style={{ margin: '0 0 1rem', fontSize: '0.92rem', color: 'var(--umt-ink-muted)', lineHeight: 1.6 }}>
-                  {machine.tagline} Watch live container handling and smooth line transfer at {machine.speedBadge}.
+                  {machine.tagline} Watch live container handling and smooth line transfer at{' '}
+                  {machine.speedBadge.replace(/^Up to /, 'up to ')}.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem' }}>
                   <a
@@ -258,7 +259,7 @@ export default function MachineDetailPage({
           {siblingMachines && siblingMachines.length > 1 && (
             <div className="machine-page-siblings">
               <div className="machine-page-siblings__label">
-                Explore Related Un-Scrambler Models
+                Explore Related Models
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.55rem' }}>
                 {siblingMachines.map((sib) => {

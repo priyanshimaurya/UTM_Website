@@ -1,39 +1,37 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronDown, Menu, X } from 'lucide-react';
 
-const MACHINE_SUBMENU = [
-  { target: 'unscrambler-hub', value: 'linear', label: 'Bottle Un-Scrambler Solution', badge: 'Main', isGroupHeader: true },
-  { target: 'unscrambler-hub', value: 'linear', label: '↳ Linear Bottle Un-Scrambler', badge: '4 Models', isSubChild: true },
-  { target: 'unscrambler-hub', value: 'jar', label: '↳ Jar Un-Scrambler (UNJ-300)', badge: '320 BPM', isSubChild: true },
-  { target: 'unscrambler-hub', value: 'rotary', label: '↳ Rotary Bottle Un-Scrambler', badge: 'New', isSubChild: true },
-  { target: 'machinery', value: 'folding', label: 'String Folding Machine', badge: '330 PPM' },
-  { target: 'machinery', value: 'billeting', label: 'Soap Billeting Machine', badge: '510 TPM' },
-  { target: 'machinery', value: 'orientation-conveyors', label: 'Vision Orientation (SOR-1)', badge: '250+ BPM' },
+const SOLUTIONS_SUBMENU = [
+  { path: '/linear-bottle-unscrambler', label: 'Linear Bottle Un-Scramblers', badge: 'UNS Series' },
+  { path: '/jar-unscrambler-machine', label: 'Jar Un-Scrambler', badge: 'UNJ-300' },
+  { path: '/machine/rotary-bottle-unscrambler', label: 'Rotary Bottle Un-Scrambler', badge: 'Rotary' },
+  { path: '/string-folding-machine', label: 'String Folding Solutions', badge: 'SFM Series' },
+  { path: '/soap-billeting-machine', label: 'Soap Billeting Solutions', badge: 'SBM Series' },
+  { path: '/vision-based-orientation-solutions', label: 'Vision Based Orientation', badge: 'SOR Series' },
 ];
 
 const CONVEYOR_SUBMENU = [
-  { target: 'conveyors', value: 'air-conveyor', label: 'Air Conveyor', badge: 'Linear / Y / U' },
-  { target: 'conveyors', value: 'vacuum-conveyor', label: 'Vacuum Conveyor', badge: 'Linear / Twin' },
-  { target: 'conveyors', value: 'roller-conveyor', label: 'Roller Conveyor', badge: 'Bend / Traffic' },
-  { target: 'conveyors', value: 'slat-conveyor', label: 'Slat Conveyors', badge: 'Custom Line' },
-  { target: 'conveyors', value: 'belt-conveyor', label: 'Belt Conveyor', badge: 'Flat / Inclined' },
+  { section: 'conveyors', value: 'air-conveyor', label: 'Air Conveyor', badge: 'Linear / Y / U' },
+  { section: 'conveyors', value: 'vacuum-conveyor', label: 'Vacuum Conveyor', badge: 'Linear / Twin' },
+  { section: 'conveyors', value: 'roller-conveyor', label: 'Roller Conveyor', badge: 'Bend / Traffic' },
+  { section: 'conveyors', value: 'slat-conveyor', label: 'Slat Conveyor', badge: 'Custom Line' },
+  { section: 'conveyors', value: 'belt-conveyor', label: 'Belt Conveyor', badge: 'Flat / Inclined' },
 ];
 
 const NAV_LINKS = [
   { id: 'home', label: 'Home', href: '#home' },
   { id: 'about', label: 'About Us', href: '#about' },
-  { id: 'blogs', label: 'Blogs', href: '/blogs' },
-  { id: 'machinery', label: 'Machines', href: '#bottle-unscrambler', submenu: MACHINE_SUBMENU },
-  { id: 'conveyors', label: 'Conveyor Solution', href: '#conveyors', submenu: CONVEYOR_SUBMENU },
+  { id: 'packaging-solutions', label: 'Packaging Solutions', href: '#packaging-solutions', submenu: SOLUTIONS_SUBMENU },
+  { id: 'conveyors', label: 'Conveyor Solutions', href: '#conveyors', submenu: CONVEYOR_SUBMENU },
   { id: 'clients', label: 'Clientele', href: '#clients' },
+  { id: 'blogs', label: 'Blogs', href: '/blogs' },
   { id: 'contact', label: 'Contact Us', href: '#contact' },
 ];
 
 export default function Navbar({
   activeSection,
   onNavigateSection,
-  onSelectCategory,
-  onSelectUnscramblerTab,
+  onNavigatePath,
   onSelectConveyor,
 }) {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -65,14 +63,10 @@ export default function Navbar({
   }, []);
 
   const handleSubItemClick = (sub) => {
-    if (sub.target === 'unscrambler-hub') {
-      onSelectUnscramblerTab(sub.value);
-      onNavigateSection('bottle-unscrambler');
-    } else if (sub.target === 'machinery') {
-      onSelectCategory(sub.value);
-      onNavigateSection('specifications');
-    } else if (sub.target === 'conveyors') {
-      onSelectConveyor(sub.value);
+    if (sub.path && onNavigatePath) {
+      onNavigatePath(sub.path);
+    } else if (sub.section === 'conveyors') {
+      if (onSelectConveyor) onSelectConveyor(sub.value);
       onNavigateSection('conveyors');
     }
     setOpenDropdownId(null);
@@ -127,12 +121,7 @@ export default function Navbar({
             {NAV_LINKS.map((item) => {
               if (item.submenu) {
                 const isOpen = openDropdownId === item.id;
-                const isCurrent =
-                  item.id === 'machinery'
-                    ? activeSection === 'bottle-unscrambler' ||
-                      activeSection === 'machinery' ||
-                      activeSection === 'specifications'
-                    : activeSection === item.id;
+                const isCurrent = activeSection === item.id;
 
                 return (
                   <li
@@ -157,7 +146,7 @@ export default function Navbar({
                     >
                       <span>{item.label}</span>
                       <ChevronDown
-                        size={16}
+                        size={15}
                         aria-hidden="true"
                         style={{
                           transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -169,16 +158,9 @@ export default function Navbar({
                     {isOpen && (
                       <ul id={`${item.id}-submenu`} className="nav-submenu">
                         {item.submenu.map((sub, sIdx) => (
-                          <li key={`${sub.target}-${sub.value}-${sIdx}`}>
+                          <li key={`${sub.label}-${sIdx}`}>
                             <a
-                              href={item.href}
-                              className={
-                                sub.isSubChild
-                                  ? 'nav-submenu__child'
-                                  : sub.isGroupHeader
-                                  ? 'nav-submenu__parent'
-                                  : undefined
-                              }
+                              href={sub.path || item.href}
                               onClick={(e) => {
                                 e.preventDefault();
                                 handleSubItemClick(sub);
@@ -214,6 +196,14 @@ export default function Navbar({
               );
             })}
           </ul>
+
+          <button
+            type="button"
+            className="btn btn--primary btn--sm nav-cta-btn"
+            onClick={() => onNavigateSection('contact')}
+          >
+            Get Quote
+          </button>
 
           <button
             type="button"
@@ -258,9 +248,9 @@ export default function Navbar({
                     {openMobileSubId === item.id && (
                       <ul id={`mobile-${item.id}-submenu`} className="mobile-drawer__sublist">
                         {item.submenu.map((sub, sIdx) => (
-                          <li key={`${sub.target}-${sub.value}-${sIdx}`}>
+                          <li key={`${sub.label}-${sIdx}`}>
                             <a
-                              href={item.href}
+                              href={sub.path || item.href}
                               onClick={(e) => {
                                 e.preventDefault();
                                 handleSubItemClick(sub);

@@ -217,7 +217,7 @@ export const SEO_PAGES = {
     relatedLinks: [
       { label: 'Jar Unscrambler (UNJ-300)', path: '/jar-unscrambler-machine' },
       { label: 'Vision Orientation (SOR-1)', path: '/vision-based-orientation-solutions' },
-      { label: 'Packaging Conveyors', path: '/conveyor-solutions' },
+      { label: 'Packaging Conveyors', path: '/#conveyors' },
       { label: 'Pharma Packaging Lines', path: '/industries/pharma' },
     ],
     faqs: [
@@ -338,7 +338,7 @@ export const SEO_PAGES = {
     relatedLinks: [
       { label: 'Soap Billeting Machines', path: '/soap-billeting-machine' },
       { label: 'Personal Care Packaging', path: '/industries/personal-care' },
-      { label: 'Conveyor Solutions', path: '/conveyor-solutions' },
+      { label: 'Conveyor Solutions', path: '/#conveyors' },
     ],
     faqs: [FAQ_BANK[12], FAQ_BANK[17], FAQ_BANK[20], FAQ_BANK[21], FAQ_BANK[24]],
   },
@@ -370,44 +370,6 @@ export const SEO_PAGES = {
     faqs: [FAQ_BANK[8], FAQ_BANK[9], FAQ_BANK[6], FAQ_BANK[18], FAQ_BANK[24]],
   },
 
-  '/conveyor-solutions': {
-    route: '/conveyor-solutions',
-    breadcrumbLabel: 'Conveyor Solutions',
-    title: 'Packaging Conveyor System Manufacturer | Usha Machine Tools',
-    description:
-      'Custom Air, Vacuum, Roller, Slat and Belt conveyors engineered to synchronize unscramblers, fillers, cappers and labellers cleanly.',
-    keywords:
-      'packaging conveyor system manufacturer, air conveyor, vacuum conveyor, roller conveyor, slat conveyor, belt conveyor, Usha Machine Tools',
-    h1: 'Packaging Conveyor System Manufacturer in India',
-    eyebrow: 'Material Handling & Line Sync · Air · Vacuum · Roller · Slat · Belt',
-    intro:
-      'Custom packaging conveyors link bottle unscramblers, orientation units, fillers, cappers and case packers into one balanced continuous line. Usha Machine Tools designs and builds Air, Vacuum, Roller, Slat and Belt conveyors in Vasai East tailored to container weight, geometry and plant layout.',
-    machineIds: ['conveyors', 'uns-1200', 'sor-1'],
-    sections: [
-      {
-        heading: 'Five custom conveyor architectures for modern packaging floors',
-        body: 'From neck-held Air Conveyors and negative-pressure Vacuum Conveyors for featherweight PET bottles to heavy-duty Slat, Roller and VFD Belt conveyors, single-source mechanical and PLC control prevents accumulation bottlenecks and scratching.',
-      },
-    ],
-    comparisonTable: {
-      caption: 'UMT Packaging Conveyor Types & Applications',
-      headers: ['Conveyor Type', 'Transfer Principle', 'Best Container Fit', 'Layout Options'],
-      rows: [
-        ['Air Conveyor', 'Neck-held continuous air blower stream', 'Lightweight empty PET bottles', 'Linear, Y-Section, U-Section'],
-        ['Vacuum Conveyor', 'Centrifugal suction under perforated belt', 'Unstable / lightweight small bottles', 'Linear, Twin, Customized'],
-        ['Roller Conveyor', 'Gravity or powered precision rollers', 'Cartons, CLDs & shipper boxes', 'Linear, Bend, Traffic Control'],
-        ['Slat Conveyor', 'S.S. / acetal slat chain transport', 'Unscrambler-to-filler & labeller sync', 'Linear, Bend, Accumulation'],
-        ['Belt Conveyor', 'VFD flat / inclined food-grade belt', 'Pouches, sachets, inspection & cartons', 'Flat, Inclined, Inspection'],
-      ],
-    },
-    relatedLinks: [
-      { label: 'Bottle Feeding Systems', path: '/bottle-feeding-system' },
-      { label: 'End-of-Line Automation', path: '/end-of-line-packaging-automation' },
-      { label: 'Mumbai Manufacturer Page', path: '/packaging-machine-manufacturer-mumbai' },
-    ],
-    faqs: [FAQ_BANK[13], FAQ_BANK[17], FAQ_BANK[20], FAQ_BANK[21], FAQ_BANK[24]],
-  },
-
   '/bottle-feeding-system': {
     route: '/bottle-feeding-system',
     breadcrumbLabel: 'Bottle Feeding System',
@@ -430,7 +392,7 @@ export const SEO_PAGES = {
     relatedLinks: [
       { label: 'Linear Bottle Unscramblers', path: '/linear-bottle-unscrambler' },
       { label: 'Vision Based Orientation', path: '/vision-based-orientation-solutions' },
-      { label: 'Conveyor Solutions', path: '/conveyor-solutions' },
+      { label: 'Conveyor Solutions', path: '/#conveyors' },
     ],
     faqs: [FAQ_BANK[2], FAQ_BANK[3], FAQ_BANK[6], FAQ_BANK[8], FAQ_BANK[16]],
   },
@@ -457,7 +419,7 @@ export const SEO_PAGES = {
     relatedLinks: [
       { label: 'String Folding Machines', path: '/string-folding-machine' },
       { label: 'Soap Billeting Machines', path: '/soap-billeting-machine' },
-      { label: 'Conveyor Solutions', path: '/conveyor-solutions' },
+      { label: 'Conveyor Solutions', path: '/#conveyors' },
     ],
     faqs: [FAQ_BANK[1], FAQ_BANK[12], FAQ_BANK[13], FAQ_BANK[21], FAQ_BANK[24]],
   },
@@ -520,7 +482,7 @@ export const SEO_PAGES = {
     ],
     relatedLinks: [
       { label: 'Mumbai Service Coverage', path: '/packaging-machine-manufacturer-mumbai' },
-      { label: 'Conveyor Solutions', path: '/conveyor-solutions' },
+      { label: 'Conveyor Solutions', path: '/#conveyors' },
       { label: 'Book Factory Trial / Quote', path: '/#contact' },
     ],
     faqs: [FAQ_BANK[18], FAQ_BANK[19], FAQ_BANK[0], FAQ_BANK[22], FAQ_BANK[23]],
@@ -602,7 +564,7 @@ export const SEO_PAGES = {
     relatedLinks: [
       { label: 'Soap Billeting Machines', path: '/soap-billeting-machine' },
       { label: 'Linear Bottle Unscrambler Hub', path: '/linear-bottle-unscrambler' },
-      { label: 'Conveyor Solutions', path: '/conveyor-solutions' },
+      { label: 'Conveyor Solutions', path: '/#conveyors' },
     ],
     faqs: [FAQ_BANK[10], FAQ_BANK[11], FAQ_BANK[3], FAQ_BANK[13], FAQ_BANK[24]],
   },
@@ -628,7 +590,7 @@ export const SEO_PAGES = {
     ],
     relatedLinks: [
       { label: 'Vision Based Orientation', path: '/vision-based-orientation-solutions' },
-      { label: 'Conveyor Solutions', path: '/conveyor-solutions' },
+      { label: 'Conveyor Solutions', path: '/#conveyors' },
       { label: 'Mumbai Manufacturer Page', path: '/packaging-machine-manufacturer-mumbai' },
     ],
     faqs: [FAQ_BANK[8], FAQ_BANK[9], FAQ_BANK[14], FAQ_BANK[15], FAQ_BANK[24]],

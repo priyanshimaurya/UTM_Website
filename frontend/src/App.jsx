@@ -6,7 +6,7 @@ import {
   MACHINES,
   PROCESS_STEPS,
   CLIENT_LOGOS,
-  UNSCRAMBLER_SECTIONS,
+  VIDEO_SHOWCASE,
 } from './data/catalog.js';
 import {
   FAQ_BANK,
@@ -24,9 +24,10 @@ import {
 import { apiUrl } from './utils/api.js';
 import Navbar from './components/Navbar.jsx';
 import HeroSpotlight from './components/HeroSpotlight.jsx';
-import BottleUnscramblerSection from './components/BottleUnscramblerSection.jsx';
+import StatsAndIndustries from './components/StatsAndIndustries.jsx';
+import PackagingSolutionsCarousel from './components/PackagingSolutionsCarousel.jsx';
+import MachineVideosSection from './components/MachineVideosSection.jsx';
 import ConveyorSolutions from './components/ConveyorSolutions.jsx';
-import LineFinderAndMatrix from './components/LineFinderAndMatrix.jsx';
 import AboutProcessClients from './components/AboutProcessClients.jsx';
 import QuoteContactSection from './components/QuoteContactSection.jsx';
 import MachineDetailDialog from './components/MachineDetailDialog.jsx';
@@ -90,9 +91,6 @@ export default function App() {
     parseSeoPageFromPath(window.location.pathname)
   );
   const [activeSection, setActiveSection] = useState('home');
-  const [matrixFilter, setMatrixFilter] = useState('unscramblers');
-  const [unscramblerTab, setUnscramblerTab] = useState('linear');
-  const [selectedConveyorId, setSelectedConveyorId] = useState('air-conveyor');
   const [inspectedMachine, setInspectedMachine] = useState(null);
   const [quotePrefill, setQuotePrefill] = useState({ machine: '', speed: '' });
 
@@ -135,28 +133,37 @@ export default function App() {
     if (routeAdmin || routeMachineId || routeBlog.open || routeSeoPage) return undefined;
     const ids = [
       'home',
-      'bottle-unscrambler',
+      'industries',
+      'packaging-solutions',
+      'videos',
       'conveyors',
-      'specifications',
-      'about',
       'clients',
+      'process',
+      'about',
       'contact',
     ];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target?.id) setActiveSection(visible.target.id);
-      },
-      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35] }
-    );
+    const handleScrollSpy = () => {
+      const scrollY = window.scrollY;
+      const viewportBottom = scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - viewportBottom < 120) {
+        setActiveSection('contact');
+        return;
+      }
+      const probe = scrollY + Math.min(220, window.innerHeight * 0.3);
+      let current = 'home';
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= probe) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
 
-    ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-    return () => observer.disconnect();
+    handleScrollSpy();
+    window.addEventListener('scroll', handleScrollSpy, { passive: true });
+    return () => window.removeEventListener('scroll', handleScrollSpy);
   }, [routeAdmin, routeMachineId, routeBlog.open, routeSeoPage]);
 
   const activePageMachine = routeMachineId
@@ -373,13 +380,11 @@ export default function App() {
           routeAdmin || routeBlog.open
             ? 'blogs'
             : routeSeoPage || activePageMachine
-            ? 'bottle-unscrambler'
+            ? 'packaging-solutions'
             : activeSection
         }
         onNavigateSection={navigateToSection}
-        onSelectCategory={setMatrixFilter}
-        onSelectUnscramblerTab={setUnscramblerTab}
-        onSelectConveyor={setSelectedConveyorId}
+        onNavigatePath={navigateToPath}
       />
 
       {routeAdmin ? (
@@ -420,33 +425,26 @@ export default function App() {
       ) : (
         <main>
           <HeroSpotlight
-            machines={MACHINES}
-            onInspectMachine={setInspectedMachine}
+            onNavigateSection={navigateToSection}
+            onOpenMachinePage={openMachinePage}
+          />
+
+          <StatsAndIndustries />
+
+          <PackagingSolutionsCarousel
+            onNavigatePath={navigateToPath}
+            onOpenMachinePage={openMachinePage}
             onRequestQuote={handleRequestQuote}
           />
 
-          <BottleUnscramblerSection
-            sections={UNSCRAMBLER_SECTIONS}
-            machines={MACHINES}
-            activeTab={unscramblerTab}
-            onSelectTab={setUnscramblerTab}
-            onOpenMachinePage={openMachinePage}
-            onInspectMachine={setInspectedMachine}
+          <MachineVideosSection
+            videos={VIDEO_SHOWCASE}
             onRequestQuote={handleRequestQuote}
           />
 
           <ConveyorSolutions
             conveyors={CONVEYOR_SOLUTIONS}
-            selectedConveyorId={selectedConveyorId}
-            onSelectConveyor={setSelectedConveyorId}
-            onRequestQuote={handleRequestQuote}
-          />
-
-          <LineFinderAndMatrix
-            machines={MACHINES}
-            matrixFilter={matrixFilter}
-            onSelectMatrixFilter={setMatrixFilter}
-            onInspectMachine={setInspectedMachine}
+            onInspectConveyor={setInspectedMachine}
             onRequestQuote={handleRequestQuote}
           />
 
@@ -454,7 +452,7 @@ export default function App() {
             company={COMPANY_INFO}
             processSteps={PROCESS_STEPS}
             clients={CLIENT_LOGOS}
-            onNavigatePath={navigateToPath}
+            onRequestQuote={handleRequestQuote}
           />
 
           <QuoteContactSection

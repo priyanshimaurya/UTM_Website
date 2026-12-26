@@ -1,100 +1,170 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, SlidersHorizontal } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Download, Pause, Play } from 'lucide-react';
 
-const SPOTLIGHT_IDS = ['uns-1200', 'fz-330-1', 'sbm-4', 'sor-1'];
+const HERO_SLIDES = [
+  {
+    id: 'uns-1200',
+    category: 'Bottle Handling',
+    title: 'Linear Bottle Un-Scrambler',
+    image: '/assets/uns-1200.webp',
+    alt: 'Usha Machine Tools Linear Bottle Un-Scrambler machine',
+  },
+  {
+    id: 'fz-330-1',
+    category: 'Sachet Packaging',
+    title: 'String Folding Machine',
+    image: '/assets/sfm-330.webp',
+    alt: 'Usha Machine Tools String Folding Machine for sachet strings',
+  },
+  {
+    id: 'sbm-4',
+    category: 'Soap Manufacturing',
+    title: 'Soap Billeting Machine',
+    image: '/assets/sbm-series.jpg',
+    alt: 'Usha Machine Tools Soap Billeting Machine',
+  },
+  {
+    id: 'sor-1',
+    category: 'Vision Automation',
+    title: 'Vision Based Bottle Orientation',
+    image: '/assets/sor-1.webp',
+    alt: 'Usha Machine Tools Vision Based Bottle Orientation System',
+  },
+];
 
-export default function HeroSpotlight({ machines, onInspectMachine, onRequestQuote }) {
-  const slides = SPOTLIGHT_IDS.map((id) => machines.find((m) => m.id === id)).filter(Boolean);
+export default function HeroSpotlight({ onNavigateSection, onOpenMachinePage }) {
   const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!isPlaying || prefersReduced || slides.length <= 1) return undefined;
+    if (!isPlaying || prefersReduced) return undefined;
 
     const timer = window.setInterval(() => {
-      setIndex((prev) => (prev + 1) % slides.length);
-    }, 5500);
+      setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5200);
     return () => window.clearInterval(timer);
-  }, [isPlaying, slides.length]);
+  }, [isPlaying]);
 
-  const active = slides[index] ?? machines[0];
-  if (!active) return null;
+  const active = HERO_SLIDES[index];
 
   return (
-    <section id="home" className="hero">
-      <div className="container hero-grid">
-        <div>
-          <span className="eyebrow">Packaging Machine Manufacturer Since 1984 · 450+ Machines Installed</span>
-          <h1 className="hero-title">
-            Usha Machine Tools —{' '}
-            <span className="hero-title__accent">
-              Packaging Machine Manufacturer in Vasai, Mumbai
-            </span>
+    <section id="home" className="hero-clean">
+      <div className="container hero-clean__grid">
+        <div className="hero-intro-anim">
+          <div className="hero-clean__badge hero-anim-item" style={{ '--delay': '0ms' }}>
+            <span className="hero-clean__badge-dot" aria-hidden="true" />
+            <span>Usha Machine Tools · Since 1984</span>
+          </div>
+
+          <h1 className="hero-clean__title hero-anim-item" style={{ '--delay': '80ms' }}>
+            Tailored Packaging{' '}
+            <span className="hero-clean__accent">Solutions</span> Built for Modern
+            Production Lines
           </h1>
-          <p className="hero-copy">
-            Usha Machine Tools is a packaging machine manufacturer in Vasai East, Mumbai since
-            1984. We engineer Linear Bottle Unscramblers (UNS-750, UNS-1200, UNS-1500), Jar
-            Unscramblers (UNJ-300), Vision Orientation Systems (SOR-1, SOR-2), String Folding
-            Machines (SFM-240, SFM-330), Soap Billeting Machines (SBM-2 to SBM-6), and Custom
-            Conveyors tailored to your production floor.
+
+          <p className="hero-clean__lead hero-anim-item" style={{ '--delay': '160ms' }}>
+            End-to-end packaging machinery engineered in Vasai East, Mumbai — delivering
+            reliable bottle unscramblers, string folding, soap billeting, vision
+            orientation, and custom conveyor lines for leading brands worldwide.
           </p>
 
-          <div className="hero-actions">
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={() => onRequestQuote(active.name)}
+          <div className="hero-clean__actions hero-anim-item" style={{ '--delay': '240ms' }}>
+            <a
+              href="#packaging-solutions"
+              className="btn btn--primary btn--animated"
+              onClick={(e) => {
+                if (onNavigateSection) {
+                  e.preventDefault();
+                  onNavigateSection('packaging-solutions');
+                }
+              }}
             >
-              <span>Request a Quote</span>
+              <span>Packaging Solutions</span>
               <ArrowRight size={17} aria-hidden="true" />
-            </button>
-            <a href="#bottle-unscrambler" className="btn btn--outline-light">
-              <SlidersHorizontal size={17} aria-hidden="true" />
-              <span>Explore Machinery</span>
+            </a>
+
+            <a
+              href="/brochures/company-profile.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--outline"
+            >
+              <Download size={16} aria-hidden="true" />
+              <span>Company Profile</span>
+            </a>
+
+            <a
+              href="#videos"
+              className="btn btn--dark"
+              onClick={(e) => {
+                if (onNavigateSection) {
+                  e.preventDefault();
+                  onNavigateSection('videos');
+                }
+              }}
+            >
+              <Play size={15} aria-hidden="true" />
+              <span>Watch Videos</span>
             </a>
           </div>
 
-          <div className="hero-kpis" aria-label="Key performance highlights">
-            <div>
-              <div className="kpi-card__value">350+ BPM</div>
-              <div className="kpi-card__label">Linear Bottle Un-Scrambling</div>
-            </div>
-            <div>
-              <div className="kpi-card__value">330 PPM</div>
-              <div className="kpi-card__label">Servo Z/V String Folding</div>
-            </div>
-            <div>
-              <div className="kpi-card__value">510 TPM</div>
-              <div className="kpi-card__label">6-Lane Soap Billeting</div>
-            </div>
-            <div>
-              <div className="kpi-card__value">35+ Yrs</div>
-              <div className="kpi-card__label">Automation Engineering</div>
-            </div>
+          <div
+            className="hero-clean__trust hero-anim-item"
+            style={{ '--delay': '320ms' }}
+            aria-label="Brand highlights"
+          >
+            <span>
+              <strong>450+</strong> Machines Installed
+            </span>
+            <span>
+              <strong>40+ Years</strong> Heritage &amp; Expertise
+            </span>
+            <span>
+              <strong>Vasai East</strong>, Mumbai
+            </span>
           </div>
         </div>
 
-        <aside className="spotlight-card" aria-label="Interactive Machinery Spotlight">
-          <div className="spotlight-card__top">
-            <span className="spotlight-card__code">
-              {active.code} · {active.categoryLabel}
-            </span>
-            <div className="spotlight-card__controls">
+        <aside
+          className="hero-showcase hero-anim-item"
+          style={{ '--delay': '140ms' }}
+          aria-label="Featured packaging machines"
+        >
+          <div className="hero-showcase__media">
+            <img
+              key={active.id}
+              src={active.image}
+              alt={active.alt}
+              className="media-fade-in"
+              style={{ cursor: onOpenMachinePage ? 'pointer' : 'default' }}
+              onClick={() => onOpenMachinePage && onOpenMachinePage(active.id)}
+            />
+          </div>
+
+          <div className="hero-showcase__footer">
+            <div>
+              <div className="hero-showcase__category">{active.category}</div>
+              <h2 className="hero-showcase__title">{active.title}</h2>
+            </div>
+
+            <div className="hero-showcase__controls">
               <button
                 type="button"
                 className="icon-btn"
-                aria-label="Previous machine"
-                onClick={() =>
-                  setIndex((prev) => (prev - 1 + slides.length) % slides.length)
-                }
+                aria-label="Previous featured machine"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setIndex((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+                }}
               >
                 <ChevronLeft size={16} aria-hidden="true" />
               </button>
+
               <button
                 type="button"
                 className="icon-btn"
-                aria-label={isPlaying ? 'Pause automatic rotation' : 'Play automatic rotation'}
+                aria-label={isPlaying ? 'Pause slideshow' : 'Play slideshow'}
                 onClick={() => setIsPlaying((prev) => !prev)}
               >
                 {isPlaying ? (
@@ -103,67 +173,37 @@ export default function HeroSpotlight({ machines, onInspectMachine, onRequestQuo
                   <Play size={14} aria-hidden="true" />
                 )}
               </button>
+
               <button
                 type="button"
                 className="icon-btn"
-                aria-label="Next machine"
-                onClick={() => setIndex((prev) => (prev + 1) % slides.length)}
+                aria-label="Next featured machine"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+                }}
               >
                 <ChevronRight size={16} aria-hidden="true" />
               </button>
             </div>
           </div>
 
-          <div className="spotlight-card__media">
-            <img
-              src={active.image}
-              alt={`Usha Machine Tools ${active.code} ${active.categoryLabel}`}
-            />
-            <span className="spotlight-card__speed">{active.speedBadge}</span>
-          </div>
-
-          <div className="spotlight-card__body">
-            <h2 className="spotlight-card__title">{active.name}</h2>
-            <p className="spotlight-card__desc">{active.tagline}</p>
-
-            <div
-              className="spotlight-tabs"
-              role="tablist"
-              aria-label="Select featured machine"
-              style={{ marginBottom: '0.9rem' }}
-            >
-              {slides.map((slide, idx) => (
+          <div className="hero-showcase__dots-bar">
+            <div className="hero-dots" role="tablist" aria-label="Hero machine slides">
+              {HERO_SLIDES.map((slide, idx) => (
                 <button
                   key={slide.id}
                   type="button"
                   role="tab"
-                  className="spotlight-tab"
+                  className="hero-dot"
+                  aria-label={`Show ${slide.title}`}
                   aria-selected={idx === index}
                   onClick={() => {
-                    setIndex(idx);
                     setIsPlaying(false);
+                    setIndex(idx);
                   }}
-                >
-                  {slide.code}
-                </button>
+                />
               ))}
-            </div>
-
-            <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className="btn btn--dark btn--sm"
-                onClick={() => onInspectMachine(active)}
-              >
-                View Technical Specs
-              </button>
-              <button
-                type="button"
-                className="btn btn--outline btn--sm"
-                onClick={() => onRequestQuote(active.name)}
-              >
-                Quote {active.code}
-              </button>
             </div>
           </div>
         </aside>

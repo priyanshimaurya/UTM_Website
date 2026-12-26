@@ -68,110 +68,207 @@ export default function SeoHubPage({
             </nav>
           </div>
 
-          <div style={{ maxWidth: '72ch', marginTop: '1.5rem' }}>
-            <span className="eyebrow">{page.eyebrow}</span>
-            <h1 className="hero-title" style={{ fontSize: 'clamp(1.75rem, 3.3vw, 2.55rem)' }}>
-              {page.h1}
-            </h1>
-            <p className="hero-copy">{page.intro}</p>
+          <div className="seo-hub-hero-grid">
+            <div className="seo-hub-hero-copy">
+              <span className="eyebrow">{page.eyebrow}</span>
+              <h1 className="seo-hub-hero-title">{page.h1}</h1>
+              <p className="seo-hub-hero-lead">{page.intro}</p>
 
-            <div className="hero-actions" style={{ marginBottom: 0 }}>
-              <button
-                type="button"
-                className="btn btn--primary"
-                onClick={() => onRequestQuote(page.breadcrumbLabel)}
-              >
-                <span>Request a Quote</span>
-                <ArrowRight size={17} aria-hidden="true" />
-              </button>
-              <a
-                href="https://wa.me/918380096690?text=Hi%20Usha%20Machine%20Tools%2C%20I%20would%20like%20details%20for%20our%20packaging%20line."
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn--outline-light"
-              >
-                <Phone size={16} aria-hidden="true" />
-                <span>WhatsApp +91 83800 96690</span>
-              </a>
+              <div className="hero-actions" style={{ marginBottom: 0 }}>
+                <button
+                  type="button"
+                  className="btn btn--primary"
+                  onClick={() => onRequestQuote(page.breadcrumbLabel)}
+                >
+                  <span>Request a Quote</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+                <a
+                  href="https://wa.me/918380096690?text=Hi%20Usha%20Machine%20Tools%2C%20I%20would%20like%20details%20for%20our%20packaging%20line."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn--outline-light"
+                >
+                  <Phone size={16} aria-hidden="true" />
+                  <span>WhatsApp +91 83800 96690</span>
+                </a>
+              </div>
+
+              <div className="seo-hub-hero-meta">
+                <span>
+                  <strong>Since 1984</strong> · Manufacturing Heritage
+                </span>
+                <span>
+                  <strong>450+</strong> Machines Installed
+                </span>
+                <span>
+                  <strong>Vasai East</strong>, Mumbai
+                </span>
+              </div>
             </div>
+
+            <aside className="seo-hub-hero-visual" aria-label="Featured solution visual">
+              {linkedMachines[0] ? (
+                <div className="seo-hub-hero-card">
+                  <div className="seo-hub-hero-card__media">
+                    <img
+                      src={linkedMachines[0].image}
+                      alt={`Usha Machine Tools ${linkedMachines[0].code} ${linkedMachines[0].categoryLabel}`}
+                    />
+                  </div>
+                  <div className="seo-hub-hero-card__foot">
+                    <div>
+                      <span className="seo-hub-hero-card__label">
+                        {linkedMachines[0].categoryLabel}
+                      </span>
+                      <strong>{linkedMachines[0].code}</strong>
+                    </div>
+                    <span className="seo-speed-pill">
+                      {linkedMachines[0].speedBadge}
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className="seo-hub-hero-card">
+                  <div className="seo-hub-hero-card__media seo-hub-hero-card__media--photo">
+                    <img
+                      src="/assets/about-team-group.jpg"
+                      alt="Usha Machine Tools and FAGU Packaging India team"
+                    />
+                  </div>
+                  <div className="seo-hub-hero-card__foot">
+                    <div>
+                      <span className="seo-hub-hero-card__label">
+                        Manufacturing HQ · Vasai East
+                      </span>
+                      <strong>Usha Machine Tools</strong>
+                    </div>
+                    <span className="seo-speed-pill">Est. 1984</span>
+                  </div>
+                </div>
+              )}
+            </aside>
           </div>
         </div>
       </section>
 
       <section className="section">
-        <div className="container" style={{ display: 'grid', gap: '2.25rem' }}>
-          {page.sections?.map((sec) => (
-            <div key={sec.heading} className="pillar-card seo-hub-card">
-              <h2 className="seo-hub-card__h2">{sec.heading}</h2>
-              <p className="seo-hub-card__body">{sec.body}</p>
-              {Array.isArray(sec.bullets) && sec.bullets.length > 0 && (
-                <ul className="seo-hub-bullets">
-                  {sec.bullets.map((b) => (
-                    <li key={b}>
-                      <CheckCircle2 size={16} aria-hidden="true" />
-                      <span>{b}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
+        <div className="container" style={{ display: 'grid', gap: '2rem' }}>
+          {page.sections?.map((sec) => {
+            const hasBullets = Array.isArray(sec.bullets) && sec.bullets.length > 0;
 
-          {page.comparisonTable && (
-            <div className="seo-table-wrap">
-              <h2 className="seo-hub-section-title">{page.comparisonTable.caption}</h2>
-              <div className="table-scroll">
-                <table className="seo-comparison-table">
-                  <thead>
-                    <tr>
-                      {page.comparisonTable.headers.map((head) => (
-                        <th key={head} scope="col">
-                          {head}
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {page.comparisonTable.rows.map((row, idx) => (
-                      <tr key={idx}>
-                        {row.map((cell, cIdx) => (
-                          <td key={cIdx} className={cIdx === 0 ? 'seo-table-strong' : undefined}>
-                            {cell}
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+            return (
+              <div
+                key={sec.heading}
+                className={`seo-hub-card ${
+                  hasBullets ? 'seo-hub-card--stages' : 'seo-hub-card--callout'
+                }`}
+              >
+                <div className="seo-hub-card__head">
+                  <div>
+                    <h2 className="seo-hub-card__h2">{sec.heading}</h2>
+                    <p className="seo-hub-card__body">{sec.body}</p>
+                  </div>
+
+                  {!hasBullets && (
+                    <button
+                      type="button"
+                      className="btn btn--outline btn--sm seo-hub-card__cta"
+                      onClick={() => onRequestQuote(page.breadcrumbLabel)}
+                    >
+                      <span>Get Expert Advice</span>
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+
+                {hasBullets && (
+                  <div className="seo-stage-grid">
+                    {sec.bullets.map((b, bIdx) => {
+                      const match = b.match(/^(Stage\s*\d+)\s*:\s*(.*)$/i);
+                      const badge = match ? match[1] : `0${bIdx + 1}`;
+                      const text = match ? match[2] : b;
+                      return (
+                        <article key={b} className="seo-stage-card">
+                          <div className="seo-stage-card__top">
+                            <span className="seo-stage-card__badge">{badge}</span>
+                            <CheckCircle2 size={16} aria-hidden="true" />
+                          </div>
+                          <p className="seo-stage-card__text">{text}</p>
+                        </article>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-            </div>
-          )}
+            );
+          })}
 
           {linkedMachines.length > 0 && (
-            <div>
-              <h2 className="seo-hub-section-title">Engineered Usha Machine Tools Models</h2>
-              <div className="seo-machine-grid">
+            <div className="seo-models-section">
+              <div className="seo-models-section__head">
+                <div>
+                  <span className="eyebrow" style={{ marginBottom: '0.3rem' }}>
+                    Machine Lineup
+                  </span>
+                  <h2 className="seo-hub-section-title" style={{ marginBottom: 0 }}>
+                    Engineered Usha Machine Tools Models
+                  </h2>
+                </div>
+                <span className="seo-models-count">
+                  {linkedMachines.length} {linkedMachines.length === 1 ? 'Model' : 'Models'}
+                </span>
+              </div>
+
+              <div
+                className={`seo-machine-grid seo-machine-grid--${
+                  linkedMachines.length <= 3 ? linkedMachines.length : 4
+                }`}
+              >
                 {linkedMachines.map((m) => (
-                  <article key={m.id} className="seo-machine-card">
-                    <div className="seo-machine-card__media">
+                  <article
+                    key={m.id}
+                    className={`seo-machine-card ${
+                      linkedMachines.length === 1 ? 'seo-machine-card--single' : ''
+                    }`}
+                  >
+                    <div
+                      className="seo-machine-card__media"
+                      onClick={() => onOpenMachinePage(m.id)}
+                      style={{ cursor: 'pointer' }}
+                    >
                       <img
                         src={m.image}
                         alt={`Usha Machine Tools ${m.code} ${m.categoryLabel}`}
                         loading="lazy"
                       />
-                      <span className="spotlight-card__speed">{m.speedBadge}</span>
                     </div>
                     <div className="seo-machine-card__body">
-                      <span className="seo-machine-card__code">{m.code}</span>
+                      <div className="seo-machine-card__meta">
+                        <span className="seo-machine-card__code">{m.categoryLabel}</span>
+                        <span className="seo-speed-pill">{m.speedBadge}</span>
+                      </div>
                       <h3>{m.name}</h3>
                       <p>{m.tagline}</p>
-                      <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: 'auto' }}>
+
+                      {linkedMachines.length <= 2 && Array.isArray(m.highlights) && (
+                        <ul className="seo-machine-card__highlights">
+                          {m.highlights.slice(0, 3).map((item) => (
+                            <li key={item}>
+                              <CheckCircle2 size={14} aria-hidden="true" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      <div className="seo-machine-card__actions">
                         <button
                           type="button"
-                          className="btn btn--dark btn--xs"
+                          className="btn btn--dark btn--xs seo-machine-card__btn-main"
                           onClick={() => onOpenMachinePage(m.id)}
                         >
-                          <span>View Specifications</span>
+                          <span>View Specs</span>
                           <ArrowUpRight size={14} aria-hidden="true" />
                         </button>
                         <button

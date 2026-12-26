@@ -66,7 +66,7 @@ export default function Footer({ company, onOpenBlogs, onNavigatePath }) {
           </div>
 
           <div className="footer-col">
-            <h4 className="footer-col__title">Solutions &amp; Hubs</h4>
+            <h4 className="footer-col__title">Solutions</h4>
             <ul className="footer-links">
               <li>
                 <a
@@ -115,8 +115,8 @@ export default function Footer({ company, onOpenBlogs, onNavigatePath }) {
               </li>
               <li>
                 <a
-                  href="/conveyor-solutions"
-                  onClick={(e) => handlePathClick(e, '/conveyor-solutions')}
+                  href="/#conveyors"
+                  onClick={(e) => handlePathClick(e, '/#conveyors')}
                 >
                   <ChevronRight size={14} aria-hidden="true" />
                   <span>Packaging Conveyor Systems</span>
@@ -161,7 +161,7 @@ export default function Footer({ company, onOpenBlogs, onNavigatePath }) {
                   onClick={(e) => handlePathClick(e, '/faq')}
                 >
                   <ChevronRight size={14} aria-hidden="true" />
-                  <span>FAQs (25 Answers)</span>
+                  <span>FAQs</span>
                 </a>
               </li>
               <li>
@@ -251,8 +251,8 @@ export default function Footer({ company, onOpenBlogs, onNavigatePath }) {
 
         <div className="footer-bottom">
           <span>
-            &copy; {new Date().getFullYear()} {company.brandName} · {company.subBrand}. All rights
-            reserved.
+            &copy; {new Date().getFullYear()} {company.brandName} ·{' '}
+            {String(company.subBrand || '').replace(/\.+$/, '')}. All rights reserved.
           </span>
           <div className="footer-bottom__right">
             <span>Packaging Machine Manufacturer Since {company.foundedUMT}</span>
